@@ -26,18 +26,21 @@ async function render(pages, options = {}) {
   const ids = Object.fromEntries(['status','status-dot','download','checksum','file-note',
     ...['json','atomic'].flatMap(f => [f+'-status',f+'-status-dot',f+'-download',f+'-checksum',f+'-file-note']),
     'sqlite-release','json-release','atomic-release','sqlite-manifest','json-manifest','atomic-manifest',
-    ...['sqlite','xz','zst','zip'].map(x => 'size-' + x),
-    ...['json','atomic'].flatMap(f => formats.map(fmt => f+'-size-'+fmt))].map(id => [id, element()]));
-  const inputs = ['xz','zst','zip','sqlite'].map((value,i) => element({value, checked: i === 0}));
-  const jsonInputs = formats.map((value,i) => element({value, checked: i === 0}));
-  const atomicInputs = formats.map((value,i) => element({value, checked: i === 0}));
-  const selectors = {'input[name="format"]': inputs, 'input[name="json-format"]': jsonInputs,
-    'input[name="atomic-format"]': atomicInputs};
+    'status-summary','json-status-summary','atomic-status-summary'].map(id => [id, element()]));
+  const makeSelect = values => ({
+    ...element(),
+    options: values.map((value, i) => element({value, selected: i === 0, dataset: {label: value}})),
+    get value() { return this.options.find(option => option.selected)?.value ?? ''; },
+    set value(value) { this.options.forEach(option => { option.selected = option.value === value; }); }
+  });
+  const sqliteSelect = ids.formats = makeSelect(['xz','zst','zip','sqlite']);
+  const jsonSelect = ids['json-formats'] = makeSelect(formats);
+  const atomicSelect = ids['atomic-formats'] = makeSelect(formats);
   const requests = []; let aborts = 0; let done;
   const finished = new Promise(resolve => {done = resolve;});
   // Signal completion on the last panel's live-region update; no wall-clock sleeps.
   Object.defineProperty(ids['atomic-status'], 'textContent', {get() {return this.text || '';}, set(v) {this.text = v; done();}});
-  const document = {getElementById: id => {assert.ok(ids[id], id); return ids[id];}, querySelectorAll: selector => {assert.ok(selectors[selector], selector); return selectors[selector];}};
+  const document = {getElementById: id => {assert.ok(ids[id], id); return ids[id];}};
   const fetch = async (url, init) => {
     requests.push(url); assert.equal(init.redirect, 'error'); assert.ok(init.signal);
     init.signal.addEventListener('abort', () => aborts++);
@@ -51,24 +54,21 @@ async function render(pages, options = {}) {
   vm.runInNewContext(source(), {document, fetch, URL, AbortController, Date, Set, Map, Promise,
     setTimeout: options.timeout ? callback => setTimeout(callback, 5) : setTimeout, clearTimeout});
   await finished;
-  // Compatibility snapshots are created by changing the real radio controls.
-  // They verify the single download/checksum CTA for every selectable format,
-  // not a fictional set of independent download anchors.
-  const snapshot = family => {
-    const group = family === 'json' ? jsonInputs : atomicInputs;
-    const saved = group.map(item => item.checked);
-    const output = group.map(input => {
-      group.forEach(item => {item.checked = item === input;});
-      input.change();
-      return {href: input.disabled ? null : ids[family+'-download'].href,
-        checksum: input.disabled || ids[family+'-checksum'].hidden ? null : ids[family+'-checksum'].href};
+  const snapshot = (family, select) => {
+    const saved = select.value;
+    const output = select.options.map(option => {
+      select.value = option.value;
+      select.change();
+      return {href: option.disabled ? null : ids[family+'-download'].href,
+        checksum: option.disabled || ids[family+'-checksum'].hidden ? null : ids[family+'-checksum'].href};
     });
-    group.forEach((item,i) => {item.checked = saved[i];});
-    group[0].change();
+    select.value = saved;
+    select.change();
     return output;
   };
-  const jsonPairs = snapshot('json'), atomicPairs = snapshot('atomic');
-  return {ids, inputs, jsonInputs, atomicInputs,
+  const jsonPairs = snapshot('json', jsonSelect), atomicPairs = snapshot('atomic', atomicSelect);
+  return {ids, sqliteSelect, jsonSelect, atomicSelect, inputs: sqliteSelect.options,
+    jsonInputs: jsonSelect.options, atomicInputs: atomicSelect.options,
     json:jsonPairs.map(x=>({href:x.href})), jsonSha:jsonPairs.map(x=>({href:x.checksum})),
     atomic:atomicPairs.map(x=>({href:x.href})), atomicSha:atomicPairs.map(x=>({href:x.checksum})),
     requests, get aborts() {return aborts;}};

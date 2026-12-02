@@ -11,57 +11,68 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 12% -8%, #193c50 0, transparent 42%), radial-gradient(ellipse at 93% 20%, #202a53 0, transparent 43%), #0c1220; }
     a { color: #9bdbec; }
-    a:focus-visible, input:focus-visible + .format-content { outline: 3px solid #7bdef0; outline-offset: 4px; }
+    a:focus-visible, select:focus-visible, summary:focus-visible, .dataset-choice input:focus-visible + span { outline: 3px solid #7bdef0; outline-offset: 4px; }
     .shell { width: min(100% - 36px, 900px); margin: 0 auto; }
-    header { padding: 26px 0; border-bottom: 1px solid #ffffff18; }
+    header { padding: 16px 0; border-bottom: 1px solid #ffffff18; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { font-weight: 800; font-size: 1.12rem; color: #fff; text-decoration: none; letter-spacing: -0.02em; }
     .brand span { color: #72d8d9; }
     .navlink { color: #bdcadc; font-size: 0.91rem; text-decoration: none; }
     .navlink:hover, footer a:hover { text-decoration: underline; }
-    main { padding: 52px 0 44px; }
-    .eyebrow { display: inline-flex; border: 1px solid #41616c; border-radius: 99px; padding: 6px 12px; color: #a8dce5; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); letter-spacing: -0.05em; line-height: 1.07; margin: 22px 0 18px; }
-    h1 em { color: #7de3df; font-style: normal; }
-    .lead { max-width: 670px; color: #becadc; line-height: 1.7; font-size: 1.05rem; margin: 0 0 26px; }
-    .status { display: flex; align-items: center; gap: 9px; min-height: 24px; color: #c0d0df; font-size: 0.9rem; margin-bottom: 28px; }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #8492a6; flex: 0 0 auto; }
+    main { padding: 28px 0 32px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -0.05em; line-height: 1.12; margin: 0 0 8px; }
+    .lead { color: #becadc; line-height: 1.5; margin: 0 0 20px; }
+    .datasets { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+    legend, .format-label { color: #dfe9f6; font-weight: 650; }
+    legend { margin-bottom: 8px; }
+    .dataset-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .dataset-choice { position: relative; display: grid; cursor: pointer; min-width: 0; }
+    .dataset-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .dataset-choice > span { display: grid; align-content: start; gap: 4px; background: #111d2e; border: 1px solid #40516a; border-radius: 12px; padding: 11px 12px; }
+    .dataset-choice input:checked + span { border-color: #83e3de; background: #19333e; box-shadow: inset 0 0 0 1px #83e3de; }
+    .dataset-choice small { color: #bdcadc; font-size: 0.8rem; line-height: 1.3; }
+    .panel { border: 1px solid #34465f; border-radius: 16px; background: rgba(19, 29, 46, 0.95); padding: 20px; }
+    .panel + .panel { margin-top: 12px; }
+    @supports selector(:has(input:checked)) {
+      .panel { display: none; }
+      .panel + .panel { margin-top: 0; }
+      main:has(#dataset-sqlite:checked) #sqlite-panel,
+      main:has(#dataset-json:checked) #json-panel,
+      main:has(#dataset-atomic:checked) #atomic-panel { display: block; }
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 1.32rem; letter-spacing: -0.03em; }
+    .status { display: flex; align-items: baseline; gap: 8px; color: #c0d0df; font-size: 0.88rem; margin: 0 0 14px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #8492a6; flex: 0 0 auto; align-self: flex-start; margin-top: 0.4em; }
     .status-dot.ready { background: #64d1a4; }
     .status-dot.error { background: #f5c36e; }
-    .panel { border: 1px solid #34465f; border-radius: 20px; background: rgba(19, 29, 46, 0.95); padding: 28px; box-shadow: 0 25px 75px #00000025; }
-    .panel h2 { margin: 0 0 7px; font-size: 1.45rem; letter-spacing: -0.03em; }
-    .hint { color: #a9bbd0; margin: 0 0 24px; line-height: 1.5; }
-    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-    legend { color: #dfe9f6; font-weight: 650; margin-bottom: 14px; }
-    .formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .format { display: block; cursor: pointer; min-width: 0; }
-    .format input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .format-content { display: flex; flex-direction: column; min-height: 116px; border-radius: 13px; border: 1px solid #40516a; background: #111d2e; padding: 16px; transition: border-color .12s, background-color .12s; }
-    .format input:checked + .format-content { border-color: #83e3de; background: #19333e; box-shadow: inset 0 0 0 1px #83e3de; }
-    .format input:disabled + .format-content { opacity: 0.55; cursor: not-allowed; }
-    .format-header { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-    .format-name { font-weight: 750; font-size: 1rem; }
-    .format-size { color: #93e2d9; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.89rem; white-space: nowrap; }
-    .format-details { color: #a5b8cc; font-size: 0.87rem; margin-top: 10px; line-height: 1.45; }
-    .action-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
-    .download { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; text-align: center; border-radius: 11px; background: #83e3de; color: #0e2430; padding: 12px 24px; font-size: 1rem; font-weight: 800; text-decoration: none; }
+    .format-label { display: block; margin-bottom: 6px; }
+    .formats { width: min(100%, 335px); min-height: 44px; padding: 0 10px; font: inherit; color: inherit; background: #111d2e; border: 1px solid #526985; border-radius: 9px; }
+    .formats:disabled { opacity: 0.65; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 12px; }
+    .download { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; border-radius: 9px; background: #83e3de; color: #0e2430; padding: 8px 16px; font-weight: 800; text-decoration: none; }
     .download:hover { background: #a6f3ec; }
-    .secondary { padding: 10px 4px; text-decoration: none; font-size: 0.94rem; }
-    .file-note { min-height: 25px; color: #94a9bf; overflow-wrap: anywhere; margin: 15px 0 0; font-size: 0.8rem; }
-    .footnote { margin: 18px 0 0; line-height: 1.5; font-size: 0.87rem; color: #a9b9cd; }
-    .json-panel { margin-top: 18px; }
-    .about { margin-top: 30px; padding: 25px 28px; border: 1px solid #34465f; border-radius: 18px; background: rgba(19, 29, 46, 0.8); }
-    .about h2 { margin: 0 0 12px; font-size: 1.4rem; letter-spacing: -0.02em; }
-    .about h3 { margin: 20px 0 7px; font-size: 1.05rem; }
-    .about p { margin: 0 0 12px; color: #becadc; line-height: 1.65; }
-    .about p:last-child { margin-bottom: 0; }
+    .secondary:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 0.9rem; }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; min-height: 44px; padding: 11px 0; color: #c5d6e8; font-weight: 650; }
+    .release-details { border-top: 1px solid #34465f; }
+    .footnote, .file-note { margin: 0 0 10px; line-height: 1.5; font-size: 0.87rem; color: #a9b9cd; overflow-wrap: anywhere; }
+    .about { padding: 0 16px; border: 1px solid #34465f; border-radius: 12px; background: rgba(19, 29, 46, 0.8); }
+    .about h3 { margin: 16px 0 6px; font-size: 1.05rem; }
+    .about p { margin: 0 0 12px; color: #becadc; line-height: 1.55; }
     footer { border-top: 1px solid #ffffff1c; padding: 28px 0 40px; color: #9caec1; font-size: 0.85rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
     .credit { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #d7e2f1; }
     .credit img { width: 42px; height: auto; }
     .disclaimer { max-width: 420px; line-height: 1.5; }
-    @media (max-width: 620px) { main { padding: 35px 0; } .panel { padding: 20px; } .formats { grid-template-columns: 1fr; } .format-content { min-height: 90px; } .topbar { align-items: flex-start; } .download { width: 100%; } .action-row { justify-content: center; } }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 24px); }
+      main { padding: 20px 0 24px; }
+      .panel { padding: 14px; }
+      .dataset-choice > span { padding: 8px; font-size: 0.88rem; }
+      .dataset-choice small { font-size: 0.75rem; }
+      footer { padding: 16px 0 24px; }
+      .footer-inner { gap: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -70,62 +81,85 @@
     <a class="navlink" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">All releases</a>
   </div></header>
   <main class="shell">
-    <span class="eyebrow">Verified MTG deckbuilding data</span>
-    <h1>Deckbuilding data.<br><em>Your format.</em></h1>
-    <p class="lead">Choose SQLite for indexed searches, AllPrintings JSON for full card printings, or AtomicCards JSON for card-name and rules lookups. Each is independently built from verified official MTGJSON data. No GitHub account is needed.</p>
+    <h1>MTGJSON-slim downloads</h1>
+    <p class="lead">Compact card datasets built from verified official MTGJSON data.</p>
     <noscript><p class="footnote">JavaScript is disabled; availability has not been checked. Browse the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases?q=slim-">SQLite</a>, <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases?q=json-slim-">AllPrintings JSON</a> or <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases?q=atomic-slim-">AtomicCards</a> release series, or <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">all Releases</a>, for files and manifests.</p></noscript>
-    <div class="status" role="status" aria-live="polite"><span class="status-dot" id="status-dot"></span><span id="status">Checking SQLite release availability…</span></div>
-    <section class="panel" aria-labelledby="download-title">
+    <fieldset class="datasets">
+      <legend>Dataset</legend>
+      <div class="dataset-choices">
+        <label class="dataset-choice"><input type="radio" name="dataset" id="dataset-sqlite" aria-controls="sqlite-panel" checked><span><strong>SQLite</strong><small>Indexed queries</small></span></label>
+        <label class="dataset-choice"><input type="radio" name="dataset" id="dataset-json" aria-controls="json-panel"><span><strong>AllPrintings JSON</strong><small>Card and token printings</small></span></label>
+        <label class="dataset-choice"><input type="radio" name="dataset" id="dataset-atomic" aria-controls="atomic-panel"><span><strong>AtomicCards</strong><small>Card names and rulings</small></span></label>
+      </div>
+    </fieldset>
+    <section class="panel" id="sqlite-panel" aria-labelledby="download-title">
       <h2 id="download-title">SQLite downloads</h2>
-      <p class="hint">All compressed formats unpack to the exact same SQLite database. File sizes are taken from the selected SQLite Release.</p>
-      <fieldset><legend>Select your format</legend>
-        <div class="formats" id="formats">
-          <label class="format"><input type="radio" name="format" value="xz" checked disabled><span class="format-content"><span class="format-header"><span class="format-name">XZ · Smallest</span><span class="format-size" id="size-xz">—</span></span><span class="format-details">Compact download with excellent compression.</span></span></label>
-          <label class="format"><input type="radio" name="format" value="zst" disabled><span class="format-content"><span class="format-header"><span class="format-name">Zstandard · Fast</span><span class="format-size" id="size-zst">—</span></span><span class="format-details">Fast to unpack on supported devices.</span></span></label>
-          <label class="format"><input type="radio" name="format" value="zip" disabled><span class="format-content"><span class="format-header"><span class="format-name">ZIP · Easy</span><span class="format-size" id="size-zip">—</span></span><span class="format-details">Easy to extract on Android, Windows and macOS.</span></span></label>
-          <label class="format"><input type="radio" name="format" value="sqlite" disabled><span class="format-content"><span class="format-header"><span class="format-name">SQLite · Uncompressed</span><span class="format-size" id="size-sqlite">—</span></span><span class="format-details">Ready for SQLite tools without unpacking.</span></span></label>
-        </div>
-      </fieldset>
-      <div class="action-row"><a id="download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/latest">Open latest Release</a><a id="checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/latest">Checksum (.sha256)</a></div>
-      <p class="footnote"><a id="sqlite-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> · <a id="sqlite-manifest" hidden>Selected Release manifest</a></p>
-      <p class="file-note" id="file-note" aria-live="polite">Release files are hosted on GitHub, not this site.</p>
+      <div class="status" role="status"><span class="status-dot" id="status-dot" aria-hidden="true"></span><span id="status-summary">Checking release availability…</span></div>
+      <label class="format-label" for="formats">Format</label>
+      <select class="formats" id="formats" name="format" disabled>
+        <option value="xz" data-label="XZ · Smallest" disabled>XZ · Smallest</option>
+        <option value="zst" data-label="Zstandard · Fast" disabled>Zstandard · Fast</option>
+        <option value="zip" data-label="ZIP · Easy to extract" disabled>ZIP · Easy to extract</option>
+        <option value="sqlite" data-label="SQLite · Uncompressed" disabled>SQLite · Uncompressed</option>
+      </select>
+      <div class="action-row">
+        <a id="download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Open Releases</a>
+        <a id="checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Checksum (.sha256)</a>
+      </div>
+      <details class="release-details">
+        <summary>Release details</summary>
+        <p class="footnote" id="status">Checking release availability…</p>
+        <p class="footnote">All compressed formats unpack to the same SQLite database.</p>
+        <p class="footnote"><a id="sqlite-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> <a id="sqlite-manifest" hidden>· Selected Release manifest</a></p>
+        <p class="file-note" id="file-note">Release files are hosted on GitHub.</p>
+      </details>
     </section>
-    <section class="panel json-panel" aria-labelledby="json-title">
-      <h2 id="json-title">JSON downloads</h2>
-      <p class="hint">An independently sourced, deckbuilding-focused AllPrintings-slim.json. JSON and SQLite are not byte-identical or schema-identical. JSON files are available here only after a verified public Release.</p>
-      <div class="status" role="status" aria-live="polite"><span class="status-dot" id="json-status-dot"></span><span id="json-status">Checking JSON availability…</span></div>
-      <fieldset><legend>Select your format</legend>
-        <div class="formats" id="json-formats">
-          <label class="format"><input type="radio" name="json-format" value="xz" checked disabled><span class="format-content"><span class="format-header"><span class="format-name">JSON XZ · Smallest</span><span class="format-size" id="json-size-xz">—</span></span><span class="format-details">Compact download with excellent compression.</span></span></label>
-          <label class="format"><input type="radio" name="json-format" value="zst" disabled><span class="format-content"><span class="format-header"><span class="format-name">JSON Zstandard · Fast</span><span class="format-size" id="json-size-zst">—</span></span><span class="format-details">Fast to unpack on supported devices.</span></span></label>
-          <label class="format"><input type="radio" name="json-format" value="zip" disabled><span class="format-content"><span class="format-header"><span class="format-name">JSON ZIP · Easy</span><span class="format-size" id="json-size-zip">—</span></span><span class="format-details">Easy to extract on Android, Windows and macOS.</span></span></label>
-          <label class="format"><input type="radio" name="json-format" value="raw" disabled><span class="format-content"><span class="format-header"><span class="format-name">JSON · Uncompressed</span><span class="format-size" id="json-size-raw">—</span></span><span class="format-details">Ready to use as JSON without unpacking.</span></span></label>
-        </div>
-      </fieldset>
-      <div class="action-row"><a id="json-download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Open Releases</a><a id="json-checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Checksum (.sha256)</a></div>
-      <p class="file-note" id="json-file-note" aria-live="polite">Release files are hosted on GitHub, not this site.</p>
-      <p class="footnote"><a id="json-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> · <a id="json-manifest" hidden>Selected Release manifest</a></p>
-      <p class="footnote">Every public JSON download requires a matching SHA-256 checksum sidecar.</p>
+    <section class="panel" id="json-panel" aria-labelledby="json-title">
+      <h2 id="json-title">AllPrintings JSON downloads</h2>
+      <div class="status" role="status"><span class="status-dot" id="json-status-dot" aria-hidden="true"></span><span id="json-status-summary">Checking release availability…</span></div>
+      <label class="format-label" for="json-formats">Format</label>
+      <select class="formats" id="json-formats" name="json-format" disabled>
+        <option value="xz" data-label="XZ · Smallest" disabled>XZ · Smallest</option>
+        <option value="zst" data-label="Zstandard · Fast" disabled>Zstandard · Fast</option>
+        <option value="zip" data-label="ZIP · Easy to extract" disabled>ZIP · Easy to extract</option>
+        <option value="raw" data-label="JSON · Uncompressed" disabled>JSON · Uncompressed</option>
+      </select>
+      <div class="action-row">
+        <a id="json-download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Open Releases</a>
+        <a id="json-checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Checksum (.sha256)</a>
+      </div>
+      <details class="release-details">
+        <summary>Release details</summary>
+        <p class="footnote" id="json-status">Checking release availability…</p>
+        <p class="footnote">Built independently from official AllPrintings JSON for printing-level card and token data.</p>
+        <p class="footnote"><a id="json-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> <a id="json-manifest" hidden>· Selected Release manifest</a></p>
+        <p class="file-note" id="json-file-note">Release files are hosted on GitHub.</p>
+      </details>
     </section>
-    <section class="panel json-panel" aria-labelledby="atomic-title">
+    <section class="panel" id="atomic-panel" aria-labelledby="atomic-title">
       <h2 id="atomic-title">AtomicCards Slim — Card Lookup</h2>
-      <p class="hint">Name-keyed Oracle and rules information from official MTGJSON AtomicCards (technical profile <a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/contracts/atomic-b1.json">atomic-b1</a>). All translated names, card relationships, mana and rules are retained; only vendor redirect URLs and two verified redundant mana aliases are omitted. AtomicCards does <strong>not</strong> replace printing-level or token-level AllPrintings.</p>
-      <div class="status" role="status" aria-live="polite"><span class="status-dot" id="atomic-status-dot"></span><span id="atomic-status">Checking independently verified AtomicCards releases…</span></div>
-      <fieldset><legend>Select your format</legend>
-        <div class="formats" id="atomic-formats">
-          <label class="format"><input type="radio" name="atomic-format" value="xz" checked disabled><span class="format-content"><span class="format-header"><span class="format-name">AtomicCards XZ · Smallest</span><span class="format-size" id="atomic-size-xz">—</span></span><span class="format-details">Compact download with excellent compression.</span></span></label>
-          <label class="format"><input type="radio" name="atomic-format" value="zst" disabled><span class="format-content"><span class="format-header"><span class="format-name">AtomicCards Zstandard · Fast</span><span class="format-size" id="atomic-size-zst">—</span></span><span class="format-details">Fast to unpack on supported devices.</span></span></label>
-          <label class="format"><input type="radio" name="atomic-format" value="zip" disabled><span class="format-content"><span class="format-header"><span class="format-name">AtomicCards ZIP · Easy</span><span class="format-size" id="atomic-size-zip">—</span></span><span class="format-details">Easy to extract on Android, Windows and macOS.</span></span></label>
-          <label class="format"><input type="radio" name="atomic-format" value="raw" disabled><span class="format-content"><span class="format-header"><span class="format-name">AtomicCards JSON · Uncompressed</span><span class="format-size" id="atomic-size-raw">—</span></span><span class="format-details">Ready to use as JSON without unpacking.</span></span></label>
-        </div>
-      </fieldset>
-      <div class="action-row"><a id="atomic-download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Open Releases</a><a id="atomic-checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Checksum (.sha256)</a></div>
-      <p class="file-note" id="atomic-file-note" aria-live="polite">Release files are hosted on GitHub, not this site.</p>
-      <p class="footnote"><a id="atomic-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> · <a id="atomic-manifest" hidden>Selected Release manifest</a></p>
-      <p class="footnote">These files have an independent <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">AtomicCards Release series</a>. Every format requires its own SHA-256 sidecar.</p>
+      <div class="status" role="status"><span class="status-dot" id="atomic-status-dot" aria-hidden="true"></span><span id="atomic-status-summary">Checking release availability…</span></div>
+      <label class="format-label" for="atomic-formats">Format</label>
+      <select class="formats" id="atomic-formats" name="atomic-format" disabled>
+        <option value="xz" data-label="XZ · Smallest" disabled>XZ · Smallest</option>
+        <option value="zst" data-label="Zstandard · Fast" disabled>Zstandard · Fast</option>
+        <option value="zip" data-label="ZIP · Easy to extract" disabled>ZIP · Easy to extract</option>
+        <option value="raw" data-label="JSON · Uncompressed" disabled>JSON · Uncompressed</option>
+      </select>
+      <div class="action-row">
+        <a id="atomic-download" class="download" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Open Releases</a>
+        <a id="atomic-checksum" hidden class="secondary" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Checksum (.sha256)</a>
+      </div>
+      <details class="release-details">
+        <summary>Release details</summary>
+        <p class="footnote" id="atomic-status">Checking release availability…</p>
+        <p class="footnote">Name-keyed Oracle and rules data from official AtomicCards. See the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/contracts/atomic-b1.json">profile contract</a> for field selection.</p>
+        <p class="footnote"><a id="atomic-release" href="https://github.com/Dreadpool-87/MTGJSON-slim/releases">Browse Releases</a> <a id="atomic-manifest" hidden>· Selected Release manifest</a></p>
+        <p class="file-note" id="atomic-file-note">Release files are hosted on GitHub.</p>
+      </details>
     </section>
-    <section class="about" aria-labelledby="why-slim">
-      <h2 id="why-slim">Why MTGJSON-slim?</h2>
+    <details class="about" id="why-slim">
+      <summary>Dataset details and verification</summary>
       <p>The official <a href="https://mtgjson.com/">MTGJSON</a> datasets are comprehensive. SQLite and AllPrintings-slim preserve verified card and token printings and gameplay data, while omitting reviewed nonessential data. AtomicCards-slim independently preserves card-name groups, translated names, nested relationships, rulings and legalities; only vendor links and two fully equivalent deprecated mana aliases are removed.</p>
       <h3>What does verified mean?</h3>
       <p>At build time, the pipelines verify the official upstream SHA-256, validate retained fields against the source and check package roundtrips. This page only checks that a download and matching checksum file are present; it does not download or hash files in your browser. Verify your downloaded file yourself. Checksums are not cryptographic signatures.</p>
@@ -133,8 +167,8 @@
       <h3>Who is it for?</h3>
       <p>AI agents, deckbuilding tools, collection managers, card-search apps, deck validators and swap advisors that need smaller, dependable SQLite or JSON card data. All retained card values come from the verified official source; original non-English printing records remain included.</p>
       <p><strong>What it is not:</strong> a standalone deckbuilder, AI model, game simulator or complete rules engine. Integrating tools must supply their own deckbuilding and rules logic. <a href="https://github.com/Dreadpool-87/MTGJSON-slim#choose-a-dataset">Read more about the data selection and limitations</a>.</p>
-    </section>
-    <p class="footnote">Availability is selected within the checked GitHub listing. An incomplete newest publication may use a clearly labelled older complete release; files from different builds are never combined. The lookup stops after five pages or ten seconds. Published releases appear here automatically. If GitHub's API is temporarily unavailable, use <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/latest">the latest Release page</a>.</p>
+      <p class="footnote">Availability is selected within the checked GitHub listing. An incomplete newest publication may use a clearly labelled older complete release; files from different builds are never combined. The lookup stops after five pages or ten seconds. Published releases appear here automatically. If GitHub's API is temporarily unavailable, use <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/latest">the latest Release page</a>.</p>
+    </details>
   </main>
   <footer><div class="shell footer-inner">
     <a class="credit" href="https://mtgjson.com/"><img src="https://mtgjson.com/images/assets/logo-mtgjson.svg" width="42" alt="MTGJSON logo"><span>Powered by MTGJSON</span></a>

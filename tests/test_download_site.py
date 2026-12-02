@@ -8,26 +8,26 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs' / 'index.html'
 
 
-class Inputs(HTMLParser):
+class Formats(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.format_values = []
-        self.json_values = []
-        self.atomic_values = []
+        self.options = {}
         self.ids = set()
+        self.select = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if 'id' in attrs:
             self.ids.add(attrs['id'])
-        if tag == 'input':
-            name = attrs.get('name')
-            if name == 'format':
-                self.format_values.append(attrs.get('value'))
-            if name == 'json-format':
-                self.json_values.append(attrs.get('value'))
-            if name == 'atomic-format':
-                self.atomic_values.append(attrs.get('value'))
+        if tag == 'select':
+            self.select = attrs['name']
+            self.options[self.select] = []
+        if tag == 'option' and self.select:
+            self.options[self.select].append(attrs['value'])
+
+    def handle_endtag(self, tag):
+        if tag == 'select':
+            self.select = None
 
 
 class DownloadSiteTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class DownloadSiteTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = SITE.read_text(encoding='utf-8')
         cls.script = (ROOT / 'docs/release-downloads.js').read_text(encoding='utf-8')
-        cls.parser = Inputs()
+        cls.parser = Formats()
         cls.parser.feed(cls.html)
 
     def test_matching_json_atomic_selector_behaviour(self):
@@ -70,11 +70,11 @@ class DownloadSiteTests(unittest.TestCase):
         self.assertNotIn('JSON JSON · Uncompressed', self.html)
 
     def test_four_clear_database_choices(self):
-        self.assertEqual(set(self.parser.format_values), {'sqlite', 'xz', 'zst', 'zip'})
-        self.assertEqual(len(self.parser.format_values), 4)
-        for family in ('json', 'atomic'):
-            values = getattr(self.parser, family + '_values')
-            self.assertEqual(values, ['xz', 'zst', 'zip', 'raw'])
+        self.assertEqual(self.parser.options, {
+            'format': ['xz', 'zst', 'zip', 'sqlite'],
+            'json-format': ['xz', 'zst', 'zip', 'raw'],
+            'atomic-format': ['xz', 'zst', 'zip', 'raw'],
+        })
 
     def test_shared_api_and_real_download_links(self):
         self.assertIn('src="release-downloads.js" defer', self.html)
@@ -93,7 +93,7 @@ class DownloadSiteTests(unittest.TestCase):
             self.assertIn(family + '-release', self.parser.ids)
             self.assertIn(family + '-manifest', self.parser.ids)
         self.assertIn('for files and manifests', self.html)
-        self.assertIn('aria-live="polite"', self.html)
+        self.assertIn('role="status"', self.html)
         self.assertIn('name="format"', self.html)
         self.assertIn('https://mtgjson.com/images/assets/logo-mtgjson.svg', self.html)
         self.assertIn('Not affiliated with or endorsed', self.html)
@@ -113,15 +113,13 @@ class DownloadSiteTests(unittest.TestCase):
     def test_json_downloads_are_optional_and_paired(self):
         self.assertIn('id="json-title"', self.html)
         for family in ('json', 'atomic'):
-            for option in ('xz', 'zst', 'zip', 'raw'):
-                self.assertIn(f'id="{family}-size-{option}"', self.html)
             self.assertIn(f'id="{family}-download" class="download"', self.html)
             self.assertIn(f'id="{family}-checksum" hidden', self.html)
         self.assertIn("pair.sha.browser_download_url", self.script)
-        self.assertIn("input.addEventListener('change', refresh)", self.script)
+        self.assertIn("select.addEventListener('change', refresh)", self.script)
         self.assertIn("'atomic-slim-'", self.script)
         self.assertIn("'json-slim-'", self.script)
-        self.assertIn('AtomicCards Release series', self.html)
+        self.assertIn('aria-controls="atomic-panel"', self.html)
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@ const {render, fixture} = require('./release_site_harness');
 const data = () => ['sqlite','json','atomic'].map(f=>fixture(f));
 test('complete SQLite release enables four matching download/checksum choices and selector changes',async()=>{
   const ui=await render([{data:data()}]);assert.equal(ui.inputs.filter(x=>!x.disabled).length,4);
-  for(const input of ui.inputs){ui.inputs.forEach(i=>{i.checked=i===input;});input.change();assert.equal(ui.ids.checksum.href,ui.ids.download.href+'.sha256');assert.match(ui.ids.download.href,new RegExp(input.value==='sqlite'?'\\.sqlite$':'\\.'+input.value+'$'));}
+  for(const input of ui.inputs){ui.sqliteSelect.value=input.value;ui.sqliteSelect.change();assert.equal(ui.ids.checksum.href,ui.ids.download.href+'.sha256');assert.match(ui.ids.download.href,new RegExp(input.value==='sqlite'?'\\.sqlite$':'\\.'+input.value+'$'));}
 });
 test('no checksum sidecars disables every SQLite format',async()=>{
   const rows=data();rows[0].assets=rows[0].assets.filter(a=>!a.name.endsWith('.sha256'));

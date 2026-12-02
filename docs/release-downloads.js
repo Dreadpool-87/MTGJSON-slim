@@ -145,34 +145,40 @@
     const checksum = document.getElementById(family === 'sqlite' ? 'checksum' : family + '-checksum');
     const note = document.getElementById(family === 'sqlite' ? 'file-note' : family + '-file-note');
     const dot = document.getElementById(family === 'sqlite' ? 'status-dot' : family + '-status-dot');
-    const inputName = family === 'sqlite' ? 'format' : family + '-format';
-    const inputs = [...document.querySelectorAll('input[name="' + inputName + '"]')];
-    const pairFor = input => chosen && chosen.pairs[input.value === 'sqlite' ? 'raw' : input.value];
-    for (const input of inputs) {
-      const pair = pairFor(input);
-      input.disabled = !pair;
-      const sizeId = family === 'sqlite' ? 'size-' + input.value : family + '-size-' + input.value;
-      document.getElementById(sizeId).textContent = pair ? bytes(pair.asset.size) : 'Not available';
+    const select = document.getElementById(family === 'sqlite' ? 'formats' : family + '-formats');
+    const options = [...select.options];
+    const pairFor = value => chosen && chosen.pairs[value === 'sqlite' ? 'raw' : value];
+    for (const option of options) {
+      const pair = pairFor(option.value);
+      option.disabled = !pair;
+      option.textContent = option.dataset.label + ' — ' + (pair ? bytes(pair.asset.size) : 'Unavailable');
     }
-    if (!inputs.some(input => input.checked && !input.disabled)) {
-      inputs.forEach(input => { input.checked = false; });
-      const first = inputs.find(input => !input.disabled);
-      if (first) first.checked = true;
-    }
+    const first = options.find(option => !option.disabled);
+    if (!pairFor(select.value)) select.value = first ? first.value : '';
+    select.disabled = !first;
     const refresh = () => {
-      const selected = inputs.find(input => input.checked && !input.disabled);
-      const pair = selected && pairFor(selected);
+      const value = select.value;
+      const pair = pairFor(value);
       button.href = pair ? pair.asset.browser_download_url : releases;
-      const label = selected && (selected.value === 'raw' ? 'JSON' : selected.value.toUpperCase());
+      const label = value === 'raw' ? 'JSON' : value.toUpperCase();
       button.textContent = pair ? 'Download ' + label : 'Open Releases';
       checksum.hidden = !pair;
       checksum.href = pair ? pair.sha.browser_download_url : releases;
       note.textContent = pair ? pair.asset.name + ' · ' + bytes(pair.asset.size) :
         'Use GitHub Releases to inspect files and manifests.';
     };
-    inputs.forEach(input => input.addEventListener('change', refresh));
+    select.addEventListener('change', refresh);
     refresh();
     dot.classList.add(count ? 'ready' : 'error');
+    const summary = document.getElementById(family === 'sqlite' ? 'status-summary' : family + '-status-summary');
+    if (!latest) summary.textContent = result.partial ? 'Release availability unknown' : 'No eligible release found';
+    else {
+      const date = chosen.item.published_at.slice(0, 10);
+      let text = (chosen !== latest ? 'Older complete release · ' : 'Release · ') + date;
+      if (count < 4) text += ' · ' + count + ' of 4 formats available';
+      if (result.partial) text += ' · Listing incomplete';
+      summary.textContent = text;
+    }
     status.textContent = message;
   }
   // One promise, one initial request, and one bounded scan shared by all panels.
