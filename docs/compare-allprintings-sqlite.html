@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official AllPrintings SQLite vs. Slim — MTGJSON-slim</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script src="filter-field-inventory.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="./">Back to downloads</a>
+    <h1>Official AllPrintings SQLite vs. Slim</h1>
+    <p>Slim keeps the card and token printings used for deck building and lookup. It reduces file size by removing selected packaging, shopping, translation and flavor data.</p>
+    <h2>What’s included</h2>
+<table aria-label="Official AllPrintings SQLite vs. Slim"><thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row">Card and token printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Rules text, mana, legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Card and printing identifiers</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Original non-English printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Booster contents and booster types</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Prebuilt deck lists and sealed products</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Separate card translations and translated set names</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Flavor text and story spotlight flags</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Card purchase links and product SKUs</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Product associations for cards and tokens</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+    <details id="all-fields">
+      <summary>Technical column inventory (313)</summary>
+      <p>Source snapshot 5.3.0+20261202 · Slim profile 2.4. The Slim database keeps 227 columns across 8 of 20 tables and contains 20 explicit indexes. Columns of omitted tables are marked removed.</p>
+      <div id="field-search" hidden>
+        <label for="field-query">Find a field</label>
+        <input id="field-query" type="search" placeholder="e.g. identifiers">
+        <p id="field-matches" role="status"></p>
+      </div>
+      <section><h3>cardForeignData (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cardForeignData.faceName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.identifiers</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.language</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.multiverseId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.text</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.type</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardForeignData.uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>cardIdentifiers</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cardIdentifiers.cardKingdomEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardKingdomFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardKingdomId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardsphereAlternativeFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardsphereEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardsphereFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.cardsphereId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.deckboxId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mcmMetaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgArenaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgjsonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgjsonNonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgjsonV4Id</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgoFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.mtgoId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.multiverseId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.scryfallCardBackId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.scryfallId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.scryfallIllustrationId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.scryfallOracleId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.tcgplayerAlternativeFoilProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.tcgplayerEtchedProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardIdentifiers.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>cardLegalities</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cardLegalities.alchemy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.brawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.competitivebrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.duel</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.future</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.gladiator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.historic</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.legacy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.modern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.oathbreaker</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.oldschool</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.pauper</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.paupercommander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.penny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.pioneer</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.predh</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.premodern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.standard</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.standardbrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.timeless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.tlr</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardLegalities.vintage</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>cardPurchaseUrls (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cardPurchaseUrls.cardKingdom</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.cardKingdomEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.cardKingdomFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.cardmarket</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.cardmarketFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.tcgplayer</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.tcgplayerAlternativeFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.tcgplayerEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cardPurchaseUrls.uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>cardRulings</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cardRulings.date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardRulings.text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cardRulings.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>cards</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>cards.artist</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.artistIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.asciiName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.attractionLights</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.availability</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cards.borderColor</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.cardParts</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.colorIdentity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.colorIndicator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.colors</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.defense</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.duelDeck</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.edhrecRank</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.edhrecSaltiness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.faceConvertedManaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.faceFlavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.faceManaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.facePrintedName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.finishes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.flavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cards.frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.hasContentWarning</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isAlternative</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isFullArt</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isFunny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isGameChanger</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isOnlineOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isOversized</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isPromo</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isRebalanced</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isReprint</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isReserved</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isStorySpotlight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cards.isTextless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.isTimeshifted</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.keywords</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.language</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.layout</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.leadershipSkills</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.life</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.loyalty</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.manaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.manaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.number</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.originalPrintings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.originalReleaseDate</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.originalText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.otherFaceIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.power</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.printRunSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.printedName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.printedText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.printedType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.printings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.producedMana</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.promoTypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.rarity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.rebalancedPrintings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.relatedCards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.securityStamp</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.setCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.side</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.signature</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cards.sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>cards.subsets</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.subtypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.supertypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.toughness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.types</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.variations</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.watermark</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>meta</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>meta.date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>meta.version</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>sealedProducts (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>sealedProducts.cardCount</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.category</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.contents</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.identifiers</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.isFoilOnly</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.productSize</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.releaseDate</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.subtype</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>sealedProducts.uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setBoosterContentWeights (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setBoosterContentWeights.boosterIndex</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContentWeights.boosterName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContentWeights.boosterWeight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContentWeights.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setBoosterContents (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setBoosterContents.boosterIndex</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContents.boosterName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContents.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContents.sheetName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterContents.sheetPicks</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setBoosterSheetCards (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setBoosterSheetCards.boosterName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheetCards.cardUuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheetCards.cardWeight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheetCards.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheetCards.sheetName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setBoosterSheets (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setBoosterSheets.boosterName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheets.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheets.sheetHasBalanceColors</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheets.sheetIsFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheets.sheetName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setBoosterSheets.sheetTotalWeight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setDecks (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setDecks.code</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.commander</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.displayCommander</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.mainBoard</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.planes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.releaseDate</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.schemes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.sealedProductUuids</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.sideBoard</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.source</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.sourceSetCodes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.tokens</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setDecks.type</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>setTranslations (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>setTranslations.code</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setTranslations.language</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>setTranslations.translation</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>sets</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>sets.baseSetSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.block</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.code</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isFoilOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isForeignOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isNonFoilOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isOnlineOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isPaperOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isPartialPreview</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.isUniversesBeyond</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.keyruneCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.languages</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.mcmIdExtras</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.mcmName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.mtgoCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.parentCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.releaseDate</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.tcgplayerGroupId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.tokenSetCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.totalSetSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>sets.type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>tokenIdentifiers</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>tokenIdentifiers.cardKingdomEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardKingdomFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardKingdomId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardsphereAlternativeFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardsphereEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardsphereFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.cardsphereId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.deckboxId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mcmMetaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgArenaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgjsonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgjsonNonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgjsonV4Id</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgoFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.mtgoId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.multiverseId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.scryfallCardBackId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.scryfallId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.scryfallIllustrationId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.scryfallOracleId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.tcgplayerAlternativeFoilProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.tcgplayerEtchedProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokenIdentifiers.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>tokenProductIdentifiers (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>tokenProductIdentifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokenProductIdentifiers.tcgplayerPurchaseUrl</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokenProductIdentifiers.tokenProductUuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>tokenProductParts (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>tokenProductParts.tokenProductUuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokenProductParts.uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>tokenProducts (table removed)</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>tokenProducts.faceAttribute</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokenProducts.uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>tokens</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>tokens.artist</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.artistIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.asciiName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.attractionLights</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.availability</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokens.borderColor</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.colorIdentity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.colorIndicator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.colors</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.edhrecSaltiness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.finishes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.flavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokens.frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isFullArt</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isFunny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isOversized</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isPromo</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isReprint</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.isTextless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.keywords</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.language</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.layout</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.manaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.number</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.orientation</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.originalText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.otherFaceIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.power</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.printRunSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.printedType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.producedMana</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.promoTypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.relatedCards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.securityStamp</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.setCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.side</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.signature</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokens.sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>tokens.subtypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.supertypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.toughness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.types</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>tokens.watermark</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+    </details>
+    <details>
+      <summary>Source and verification</summary>
+      <p>The <a href="https://mtgjson.com/api/v5/AllPrintings.sqlite.xz">official archive</a> matched its
+      <a href="https://mtgjson.com/api/v5/AllPrintings.sqlite.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
+      <p style="overflow-wrap:anywhere"><code>7ada186da10a96492fe7653c68b19196b8f8d3c181671971aaefdd5472ec00e0</code></p>
+      <p>The profile validation checked database integrity, source and output schemas, row counts, and logical hashes of retained values against the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/slim-2026-12-02-cb27ac5241cf5059">published Slim database</a>.</p>
+      <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/docs/PROFILE_2_4_DATA_INVENTORY.md">Profile documentation</a></p>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official AtomicCards JSON vs. Slim — MTGJSON-slim</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script src="filter-field-inventory.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="./">Back to downloads</a>
+    <h1>Official AtomicCards JSON vs. Slim</h1>
+    <p>AtomicCards Slim — Card Lookup keeps the same name groups and removes purchase links and two deprecated aliases. The current mana fields are kept.</p>
+    <h2>What’s included</h2>
+<table aria-label="Official AtomicCards JSON vs. Slim"><thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row">Cards grouped by name</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Rules text, mana costs and mana values</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Format legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Translated card names and text</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Card identifiers and printing set codes</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Card purchase links</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row">Deprecated mana-value aliases</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+</tbody></table>
+    <details id="all-fields">
+      <summary>Technical field inventory (114)</summary>
+      <p>Source snapshot 5.3.0+20261202 · Slim profile atomic-b1. {name} groups dynamic card names. [] denotes an array item.</p>
+      <div id="field-search" hidden>
+        <label for="field-query">Find a field</label>
+        <input id="field-query" type="search" placeholder="e.g. identifiers">
+        <p id="field-matches" role="status"></p>
+      </div>
+      <section><h3>Card records</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>$.data.{name}[].asciiName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colorIdentity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colorIdentity[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colorIndicator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colorIndicator[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colors</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].colors[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].convertedManaCost</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].defense</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].edhrecRank</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].edhrecSaltiness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].faceConvertedManaCost</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].faceManaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].firstPrinting</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].language</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].skuIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].skuIds.etched</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].skuIds.foil</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].skuIds.nonfoil</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].sourceProducts</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].sourceProducts.nonfoil</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].sourceProducts.nonfoil[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].foreignData[].type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].identifiers</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].identifiers.scryfallOracleId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].isFunny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].isGameChanger</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].isReserved</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].keywords</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].keywords[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].layout</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills.brawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills.commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills.oathbreaker</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills.pauper_commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].leadershipSkills.predh</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.alchemy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.brawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.competitivebrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.duel</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.future</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.gladiator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.historic</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.legacy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.modern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.oathbreaker</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.oldschool</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.pauper</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.paupercommander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.penny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.pioneer</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.predh</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.premodern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.standard</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.standardbrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.timeless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].legalities.vintage</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].life</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].loyalty</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].manaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].manaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].power</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].printings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].printings[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].producedMana</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].producedMana[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.cardKingdom</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.cardKingdomEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.cardKingdomFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.cardmarket</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.cardmarketFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.tcgplayer</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.tcgplayerAlternativeFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].purchaseUrls.tcgplayerEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].relatedCards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].relatedCards.spellbook</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].relatedCards.spellbook[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].relatedCards.tokens</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].relatedCards.tokens[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].rulings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].rulings[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].rulings[].date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].rulings[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].side</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].subsets</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].subsets[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].subtypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].subtypes[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].supertypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].supertypes[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].toughness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].types</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].types[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+      <section><h3>Metadata and structure</h3>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+  <tr><th scope="row"><code>$.data</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.meta</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.meta.date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.meta.version</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table>
+      </section>
+    </details>
+    <details>
+      <summary>Source and verification</summary>
+      <p>The <a href="https://mtgjson.com/api/v5/AtomicCards.json.xz">official archive</a> matched its
+      <a href="https://mtgjson.com/api/v5/AtomicCards.json.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
+      <p style="overflow-wrap:anywhere"><code>aa3bbd8fb390deb556988f56d4026c36ded168ad83f432c4b9c20add6e3bfcaa</code></p>
+      <p>The independent audit compared a local Slim build with the official source across all 35,613 name groups and 36,564 records, including nested values, and verified the deprecated aliases match the current mana values.</p>
+      <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/contracts/atomic-b1.json">Profile documentation</a></p>
+    </details>
+  </main>
+</body>
+</html>

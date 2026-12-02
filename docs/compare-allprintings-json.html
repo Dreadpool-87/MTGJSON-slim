@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare AllPrintings JSON — MTGJSON-slim</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script src="filter-field-inventory.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="./">Back to downloads</a>
+    <h1>Official AllPrintings JSON vs. Slim</h1>
+    <p>Slim keeps all card and token printings. It reduces file size by removing selected packaging, shopping, translation and flavor fields.</p>
+    <h2>What’s included</h2>
+    <table aria-label="AllPrintings JSON comparison">
+      <thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Card and token printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Rules text, mana, legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Card and printing identifiers</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Original non-English printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Booster contents and booster types</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Prebuilt deck lists and sealed products</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Separate card translations and translated set names</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Flavor text and story spotlight flags</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Card purchase links and product SKUs</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Product associations for cards and tokens</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+      </tbody>
+    </table>
+    <details id="all-fields">
+      <summary>Technical field inventory (443)</summary>
+      <p>Source snapshot <strong>5.3.0+20261202</strong> · Slim profile <code>json-deckbuilding-1.0</code></p>
+      <p>The inventory includes 16 directly removed fields and their nested fields. Fields were observed anywhere in this snapshot. Optional fields may appear in only some records. <code>{setCode}</code>, <code>{uuid}</code>, <code>{boosterType}</code> and <code>{sheet}</code> group data-dependent object keys. <code>[]</code> denotes an array item.</p>
+      <div id="field-search" hidden>
+        <label for="field-query">Find a field</label>
+        <input id="field-query" type="search" placeholder="e.g. identifiers">
+        <p id="field-matches" role="status"></p>
+      </div>
+      <section><h3>Metadata and root</h3><table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+<tr><th scope="row"><code>$.data</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.meta</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.meta.date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.meta.version</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table></section><section><h3>Set</h3><table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+<tr><th scope="row"><code>$.data.{setCode}.baseSetSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.block</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.boosters</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.boostersTotalWeight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.boosters[].contents</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.boosters[].contents.{sheet}</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.boosters[].weight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.languages</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.allowDuplicates</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.balanceColors</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.cards</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.cards.{uuid}</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.fixed</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sheets.{sheet}.totalWeight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.booster.{boosterType}.sourceSetCodes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.code</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].code</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].commander</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].commander[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].commander[].isEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].commander[].isFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].commander[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].displayCommander</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].displayCommander[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].displayCommander[].isEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].displayCommander[].isFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].displayCommander[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].mainBoard</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].mainBoard[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].mainBoard[].isEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].mainBoard[].isFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].mainBoard[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].planes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].planes[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].planes[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].releaseDate</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].schemes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].schemes[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].schemes[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sealedProductUuids</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sideBoard</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sideBoard[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sideBoard[].isFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sideBoard[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].source</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].sourceSetCodes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].tokens</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].tokens[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].tokens[].isFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].tokens[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.decks[].type</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isFoilOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isForeignOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isNonFoilOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isOnlineOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isPartialPreview</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.isUniversesBeyond</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.keyruneCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.languages</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.mcmIdExtras</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.mcmName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.mtgoCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.parentCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.releaseDate</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].cardCount</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].category</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].etched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].finishes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].number</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].token</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.card[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.deck</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.deck[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.deck[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.other</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.other[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.pack</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.pack[].code</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.pack[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.sealed</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.sealed[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.sealed[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.sealed[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.sealed[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].finishes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].number</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].token</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].card[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].deck</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].deck[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].deck[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].pack</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].pack[].code</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].pack[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].sealed</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].sealed[].count</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].sealed[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].sealed[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].sealed[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].deck</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].deck[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].deck[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable[].configs</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable[].configs[].deck</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable[].configs[].deck[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable[].configs[].deck[].set</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable_config</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable_config[].chance</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable[].configs[].variable_config[].weight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable_config</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable_config[].chance</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].contents.variable[].configs[].variable_config[].weight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.abuId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.cardKingdomId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.cardtraderId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.csiId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.hareruyaId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.mcmId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.miniaturemarketId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.scgId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.tntId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].isFoilOnly</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].language</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].purchaseUrls.tcgplayer</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].releaseDate</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].setCode</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].subtype</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tcgplayerGroupId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokenSetCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.totalSetSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.French</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.German</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.Italian</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.Japanese</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.Korean</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.Russian</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations.Spanish</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations[&quot;Chinese Simplified&quot;]</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations[&quot;Chinese Traditional&quot;]</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.translations[&quot;Portuguese (Brazil)&quot;]</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table></section><section><h3>Card</h3><table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].artist</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].artistIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].asciiName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].attractionLights</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].availability</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].borderColor</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].cardParts</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].colorIdentity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].colorIndicator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].colors</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].convertedManaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].defense</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].duelDeck</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].edhrecRank</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].edhrecSaltiness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].faceConvertedManaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].faceFlavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].faceManaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].facePrintedName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].finishes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].flavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].faceName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].identifiers</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].identifiers.multiverseId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].identifiers.scryfallId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].language</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].multiverseId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].skuIds.etched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].skuIds.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].skuIds.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].sourceProducts.etched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].sourceProducts.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].sourceProducts.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].text</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].type</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].hasContentWarning</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardKingdomEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardKingdomFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardKingdomId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardsphereAlternativeFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardsphereEtchedId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardsphereFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.cardsphereId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.deckboxId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mcmMetaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgArenaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgjsonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgjsonNonFoilVersionId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgjsonV4Id</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgoFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.mtgoId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.multiverseId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.scryfallCardBackId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.scryfallId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.scryfallIllustrationId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.scryfallOracleId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.tcgplayerAlternativeFoilProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.tcgplayerEtchedProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].identifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isAlternative</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isFullArt</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isFunny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isGameChanger</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isOnlineOnly</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isOversized</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isPromo</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isRebalanced</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isReprint</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isReserved</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isStorySpotlight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isTextless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].isTimeshifted</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].keywords</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].language</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].layout</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills.brawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills.commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills.oathbreaker</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills.pauper_commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].leadershipSkills.predh</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.alchemy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.brawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.commander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.competitivebrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.duel</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.future</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.gladiator</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.historic</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.legacy</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.modern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.oathbreaker</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.oldschool</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.pauper</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.paupercommander</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.penny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.pioneer</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.predh</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.premodern</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.standard</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.standardbrawl</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.timeless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].legalities.vintage</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].life</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].loyalty</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].manaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].manaValue</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].number</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].originalReleaseDate</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].originalText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].originalType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].otherFaceIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].power</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].printRunSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].printedName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].printedText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].printedType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].printings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].producedMana</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].promoTypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.cardKingdom</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.cardKingdomEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.cardKingdomFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.cardmarket</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.cardmarketFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.tcgplayer</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.tcgplayerAlternativeFoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls.tcgplayerEtched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].rarity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].relatedCards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].relatedCards.spellbook</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].relatedCards.tokens</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].rulings</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].rulings[].date</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].rulings[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].securityStamp</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].setCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].side</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].signature</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds.etched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds.signed</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].sourceProducts.etched</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].sourceProducts.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].sourceProducts.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].subsets</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].subtypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].supertypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].toughness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].types</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].variations</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].watermark</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table></section><section><h3>Token</h3><table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].artist</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].artistIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].asciiName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].availability</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].borderColor</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].colorIdentity</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].colors</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].edhrecSaltiness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].faceName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].finishes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].flavorName</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.cardKingdomFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.cardKingdomId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.cardsphereAlternativeFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.cardsphereFoilId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.cardsphereId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.mcmId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.mcmMetaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.mtgArenaId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.mtgjsonV4Id</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.multiverseId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.scryfallCardBackId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.scryfallId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.scryfallIllustrationId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.scryfallOracleId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.tcgplayerAlternativeFoilProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].identifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isFullArt</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isFunny</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isOversized</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isPromo</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isReprint</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].isTextless</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].keywords</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].language</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].layout</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].loyalty</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].manaCost</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].name</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].number</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].orientation</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].originalText</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].originalType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].otherFaceIds</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].power</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].printRunSize</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].printedType</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].producedMana</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].promoTypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].relatedCards</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].relatedCards.reverseRelated</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].relatedCards.tokens</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].securityStamp</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].setCode</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].side</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].signature</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].skuIds.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].skuIds.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].skuIds.signed</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].sourceProducts.foil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].sourceProducts.nonfoil</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].subtypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].supertypes</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].identifiers</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].identifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].purchaseUrls.tcgplayer</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].faceAttribute</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].faceAttributes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].faceId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].faceName</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].tokenType</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].tokenParts[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].toughness</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].types</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].uuid</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.tokens[].watermark</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+</tbody></table></section>
+    </details>
+    <details>
+      <summary>Source and verification</summary>
+      <p>The <a href="https://mtgjson.com/api/v5/AllPrintings.json.xz">official archive</a> matched its
+      <a href="https://mtgjson.com/api/v5/AllPrintings.json.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
+      <p style="overflow-wrap:anywhere"><code>237f72fc3b6f0567aaf08a9102281817c11ead8a2fbcdac53b865a2cfc1e19ca</code></p>
+      <p>Inventory scanned the complete source and the Slim JSON generated from it, including nested fields and optional fields. An independent field audit checked retained values and allowed removals. The local Slim file matched the SHA-256 digest GitHub reports for the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/json-slim-2026-12-02-46f32e61adbf8d74">published Slim JSON</a>.</p>
+      <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/docs/JSON_DIRECT_SOURCE_PREVIEW.md">AllPrintings JSON source policy</a></p>
+    </details>
+  </main>
+</body>
+</html>
