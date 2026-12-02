@@ -74,7 +74,7 @@ class WeeklyReleaseWorkflowTests(unittest.TestCase):
         self.assertLessEqual(len(readme.split()), 800, 'README should be a short entrypoint')
         self.assertLessEqual(len(readme.splitlines()), 100)
         for link in ('docs/USAGE.md', 'docs/DEVELOPMENT.md',
-                     'docs/PROFILE_2_3_DATA_INVENTORY.md', 'THIRD_PARTY_NOTICES.md'):
+                     'docs/PROFILE_2_4_DATA_INVENTORY.md', 'THIRD_PARTY_NOTICES.md'):
             self.assertIn(link, readme)
         for family in ('AllPrintings SQLite', 'AllPrintings JSON', 'AtomicCards Slim — Card Lookup'):
             self.assertIn(family, readme)

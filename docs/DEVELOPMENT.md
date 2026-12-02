@@ -8,19 +8,19 @@ This document describes how the repository derives, checks and publishes **three
 
 | Release family | Authoritative upstream | Builder | Contract / policy |
 | --- | --- | --- | --- |
-| SQLite (`slim-...`) | Official `AllPrintings.sqlite.xz` | `slim.py` | `profiles/v2_3.json`, `contracts/main-profile-2.3.json` |
+| SQLite (`slim-...`) | Official `AllPrintings.sqlite.xz` | `slim.py` | `profiles/v2_4.json`, `contracts/main-profile-2.4.json` |
 | AllPrintings JSON (`json-slim-...`) | Official `AllPrintings.json.xz` | `slim_json.py` | Explicit JSON field-removal policy and independent field auditor |
 | AtomicCards JSON (`atomic-slim-...`) | Official `AtomicCards.json.xz` | `atomic_slim.py` | `contracts/atomic-b1.json` |
 
 All sources are individually downloaded and verified using their official SHA-256 sidecars. A successful conversion must match the *selected* official data; it is not sufficient to create parseable JSON or a SQLite file. Schema policies are source-specific: SQLite and AtomicCards reject unexpected structure, while the AllPrintings JSON builder retains newly introduced fields unless explicitly excluded and uses independent source/output field checks. Invalid source data and failed validation block publishing; no format silently asserts unsupported cross-format parity.
 
-### SQLite profile 2.3
+### SQLite profile 2.4
 
-The current SQLite projection retains **8 tables, 224 columns and 20 explicit lookup indexes**. It includes card and token printing records, printed/original names, identities, mana, Oracle and printed rule text, faces, format legalities, dated rulings, sets and indexed identifiers. All original physical-printing records remain, including non-English ones; **there is no English-only printing filter**.
+The current SQLite projection retains **8 tables, 227 columns and 20 explicit lookup indexes**. It includes card and token printing records, printed/original names, identities, mana, Oracle and printed rule text, faces, format legalities, dated rulings, sets and indexed identifiers. All original physical-printing records remain, including non-English ones; **there is no English-only printing filter**.
 
 From 20 upstream tables, 8 are kept and 12 excluded. Omitted tables include `cardForeignData`, `setTranslations`, purchasing/sealed/booster and source-deck-list tables. Excluded `cards` and `tokens` fields include `boosterTypes`, `skuIds`, `sourceProducts`, `flavorText`, plus `cards.isStorySpotlight`. The absence of the foreign-name translation *table* does **not** mean that non-English physical printing records or printed names were removed. Conversely, searching every translated alternative name is not guaranteed.
 
-The locked [profile inventory](PROFILE_2_3_DATA_INVENTORY.md) is the authority on exact selected columns, constraints, indexes and removals. Profile 2.3 is independent of the archived [2.2 field contract](../contracts/historical-2026-11-07-field-baseline.json). Only the reviewed order-only permutation of the upstream `sets` columns is accepted; unknown field, type and index drift remains blocking. Earlier profile 2.2 can be built for historical comparison, but is not the scheduled default.
+The locked [profile inventory](PROFILE_2_4_DATA_INVENTORY.md) is the authority on exact selected columns, constraints, indexes and removals. Profile 2.4 is independent of the archived [2.2 field contract](../contracts/historical-2026-11-07-field-baseline.json). Profile 2.4 adds `cards.printRunSize`, `tokens.printRunSize` and `sets.isUniversesBeyond`, preserving all profile 2.3 fields. Order-only permutations of simple unconstrained upstream tables are accepted; unknown field, type, constraint and index drift remains blocking. Earlier profile 2.2 can be built for historical comparison, but is not the scheduled default.
 
 ### AllPrintings JSON
 
@@ -110,7 +110,7 @@ SQLite output builds tables, rows and indexes in defined order and uses a fixed 
 
 Historical acceptance evidence is deliberately maintained outside the README:
 
-- [SQLite 2.3 exact selection and acceptance](PROFILE_2_3_DATA_INVENTORY.md)
+- [SQLite 2.4 exact selection and acceptance](PROFILE_2_4_DATA_INVENTORY.md)
 - [SQLite 2.2 historical acceptance](acceptance-profile-2.2.md)
 - [AllPrintings JSON field audit, full builds and same-date comparison](JSON_DIRECT_SOURCE_PREVIEW.md)
 - [GitHub Actions runs and Releases](https://github.com/Dreadpool-87/MTGJSON-slim/actions)
