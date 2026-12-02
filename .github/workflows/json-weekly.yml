@@ -64,7 +64,7 @@ jobs:
           set -euo pipefail
           python slim.py build --archive downloads-sqlite/AllPrintings.sqlite.xz \
             --sha256 "$(cat downloads-sqlite/AllPrintings.sqlite.xz.sha256)" \
-            --profile profiles/v2_3.json --output-dir output-sqlite \
+            --profile profiles/v2_4.json --output-dir output-sqlite \
             --tool-commit "$GITHUB_SHA" --report evidence/sqlite-build.json
           python slim_json.py build --archive downloads-json/AllPrintings.json.xz \
             --checksum-path downloads-json/AllPrintings.json.xz.sha256 \

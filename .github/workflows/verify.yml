@@ -8,8 +8,8 @@ on:
     paths:
       - '.github/workflows/verify.yml'
       - 'slim.py'
-      - 'profiles/v2_3.json'
-      - 'contracts/main-profile-2.3.json'
+      - 'profiles/v2_4.json'
+      - 'contracts/main-profile-2.4.json'
       - 'scripts/release_plan.py'
       - 'scripts/package_extra_formats.py'
       - 'scripts/zstd_support.py'
@@ -65,7 +65,7 @@ jobs:
         run: |
           python slim.py build --archive downloads/AllPrintings.sqlite.xz \
             --sha256 "$(cat downloads/AllPrintings.sqlite.xz.sha256)" \
-            --profile profiles/v2_3.json --output-dir output \
+            --profile profiles/v2_4.json --output-dir output \
             --tool-commit "$GITHUB_SHA" --report evidence/build.json
       - name: Verify formats and compare against last published Release
         id: release_plan

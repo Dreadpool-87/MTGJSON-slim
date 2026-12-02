@@ -51,19 +51,18 @@ def schema(path):
 
 
 def source_schema_compatible(observed, expected):
-    """Allow only a proven column-order permutation in upstream 'sets' table.
+    """Allow column-order permutations of otherwise identical simple tables.
 
-    MTGJSON 5.3.0+20261114 reordered existing sets columns without changing
-    their names/types. Projection always selects by field name; no positions.
-    All other tables, indexes and DDL must still match the pinned source exactly.
+    Projection selects by field name, never position. Added/removed columns,
+    changed types, constraints and changed indexes still fail closed.
     """
     if observed == expected:
         return True
     if len(observed) != len(expected):
         return False
 
-    def sets_definitions(ddl):
-        prefix = 'CREATE TABLE "sets" ('
+    def column_definitions(ddl, table):
+        prefix = f'CREATE TABLE {quote(table)} ('
         if not isinstance(ddl, str) or not ddl.startswith(prefix) or not ddl.endswith(')'):
             return None
         defs = ddl[len(prefix):-1].split(', ')
@@ -78,9 +77,10 @@ def source_schema_compatible(observed, expected):
             return False
         if actual[3] == pinned[3]:
             continue
-        if pinned[:2] != ['table', 'sets'] and tuple(pinned[:2]) != ('table', 'sets'):
+        if pinned[0] != 'table':
             return False
-        norm_actual, norm_expected = sets_definitions(actual[3]), sets_definitions(pinned[3])
+        norm_actual = column_definitions(actual[3], pinned[1])
+        norm_expected = column_definitions(pinned[3], pinned[1])
         if norm_actual is None or norm_actual != norm_expected:
             return False
     return True
@@ -159,7 +159,7 @@ def inventory(path):
         return result
 
 
-DEFAULT_PROFILE_PATH = Path(__file__).resolve().parent / 'profiles' / 'v2_3.json'
+DEFAULT_PROFILE_PATH = Path(__file__).resolve().parent / 'profiles' / 'v2_4.json'
 
 
 def check_profile(p):
@@ -171,19 +171,20 @@ def check_profile(p):
     if not isinstance(p['tables'], dict) or not p['tables'] or not isinstance(p['unique_keys'], dict):
         raise ValueError('invalid profile tables or keys')
     # Active main profile is locked to its own reviewed output selection.
-    # Older 2.1/2.2 profiles remain reproducible, but 2.3 does not read either.
-    if p['version'] == '2.3':
+    # Each reviewed profile has an independent lock; historical profiles remain reproducible.
+    if p['version'] in ('2.3', '2.4'):
+        version = p['version']
         if 'historical_contract' in p or 'intentional_omissions' in p:
-            raise ValueError('main profile 2.3 cannot depend on historical contracts or exceptions')
+            raise ValueError(f'main profile {version} cannot depend on historical contracts or exceptions')
         try:
-            lock_path = Path(__file__).resolve().parent / 'contracts' / 'main-profile-2.3.json'
+            lock_path = Path(__file__).resolve().parent / 'contracts' / f'main-profile-{version}.json'
             lock = json.loads(lock_path.read_text())
         except (OSError, ValueError) as e:
-            raise ValueError('main profile 2.3 lock unavailable') from e
+            raise ValueError(f'main profile {version} lock unavailable') from e
         fields = ('tables', 'indexes', 'unique_keys', 'relationships', 'source_schema')
-        if lock.get('profile_version') != '2.3' or any(
+        if lock.get('profile_version') != version or any(
                 p.get(field) != lock.get(field) for field in fields):
-            raise ValueError('main profile 2.3 differs from locked approved selection')
+            raise ValueError(f'main profile {version} differs from locked approved selection')
     elif re.fullmatch(r'\d+(?:\.\d+)?', p['version']) and tuple(
             int(n) for n in p['version'].split('.')) >= (2, 4):
         raise ValueError('new numeric profile requires explicit reviewed lock')

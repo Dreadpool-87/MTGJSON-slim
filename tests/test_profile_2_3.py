@@ -36,7 +36,7 @@ class ReviewedOmissionTests(unittest.TestCase):
         for key in ('source_schema', 'indexes', 'relationships', 'unique_keys'):
             self.assertEqual(P23[key], P22[key])
         self.assertEqual(len(P23['indexes']), 20)
-        self.assertEqual(slim.DEFAULT_PROFILE_PATH, ROOT / 'profiles/v2_3.json')
+        self.assertEqual(slim.DEFAULT_PROFILE_PATH, ROOT / 'profiles/v2_4.json')
         self.assertTrue(slim.output_schema(P22))
         self.assertTrue(slim.output_schema(P23))
 
