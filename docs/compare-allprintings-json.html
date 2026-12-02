@@ -32,31 +32,27 @@
   <main>
     <a href="./">Back to downloads</a>
     <h1>Official AllPrintings JSON vs. Slim</h1>
-    <p>Source snapshot <strong>5.3.0+20261202</strong> · Slim profile <code>json-deckbuilding-1.0</code></p>
-    <p>Both files contain the same set, card printing, and token records. Slim keeps the original values for retained fields and removes the groups below.</p>
-    <h2>Removed fields (16)</h2>
-    <p>Removing an object or array field also removes the fields nested inside it.</p>
-    <table><thead><tr><th scope="col">Field</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
-<tr><th scope="row"><code>$.data.{setCode}.booster</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].isStorySpotlight</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].purchaseUrls</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.cards[].sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.decks</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.sealedProduct</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.tokens[].boosterTypes</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.tokens[].flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.tokens[].skuIds</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.tokens[].sourceProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.tokens[].tokenProducts</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.translations</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-</tbody></table>
+    <p>Slim keeps all card and token printings. It reduces file size by removing selected packaging, shopping, translation and flavor fields.</p>
+    <h2>What’s included</h2>
+    <table aria-label="AllPrintings JSON comparison">
+      <thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Card and token printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Rules text, mana, legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Card and printing identifiers</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Original non-English printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Booster contents and booster types</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Prebuilt deck lists and sealed products</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Separate card translations and translated set names</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Flavor text and story spotlight flags</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Card purchase links and product SKUs</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+        <tr><th scope="row">Product associations for cards and tokens</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
+      </tbody>
+    </table>
     <details id="all-fields">
-      <summary>All fields (443)</summary>
-      <p>Fields observed anywhere in this snapshot. Optional fields may appear in only some records. <code>{setCode}</code>, <code>{uuid}</code>, <code>{boosterType}</code> and <code>{sheet}</code> group data-dependent object keys. <code>[]</code> denotes an array item.</p>
+      <summary>Technical field inventory (443)</summary>
+      <p>Source snapshot <strong>5.3.0+20261202</strong> · Slim profile <code>json-deckbuilding-1.0</code></p>
+      <p>The inventory includes 16 directly removed fields and their nested fields. Fields were observed anywhere in this snapshot. Optional fields may appear in only some records. <code>{setCode}</code>, <code>{uuid}</code>, <code>{boosterType}</code> and <code>{sheet}</code> group data-dependent object keys. <code>[]</code> denotes an array item.</p>
       <div id="field-search" hidden>
         <label for="field-query">Find a field</label>
         <input id="field-query" type="search" placeholder="e.g. identifiers">
