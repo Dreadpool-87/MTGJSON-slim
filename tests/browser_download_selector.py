@@ -58,12 +58,12 @@ def take_state(page):
         width: window.innerWidth,
         scrollWidth: document.documentElement.scrollWidth,
         panels: ['sqlite','json','atomic'].map(f => {
-            const name = f === 'sqlite' ? 'format' : f+'-format';
             const prefix = f === 'sqlite' ? '' : f+'-';
             return {
                 family:f,
                 dot:document.getElementById(f === 'sqlite' ? 'status-dot' : f+'-status-dot').className,
-                formatOptions:[...document.querySelectorAll('input[name="'+name+'"]')].map(x => ({value:x.value,disabled:x.disabled,checked:x.checked})),
+                formatOptions:[...document.getElementById(prefix+'formats').options]
+                    .map(x => ({value:x.value,disabled:x.disabled,selected:x.selected})),
                 download:document.getElementById(prefix+'download').href,
                 sha:document.getElementById(prefix+'checksum').href,
                 shaHidden:document.getElementById(prefix+'checksum').hidden
@@ -97,26 +97,52 @@ def check_site(browser, base, out, mobile=False):
         assert "ready" in p["dot"],p
         assert len(p["formatOptions"])==4,p
         assert all(not x["disabled"] for x in p["formatOptions"]),p
-        assert p["formatOptions"][0]["checked"],p
+        assert p["formatOptions"][0]["selected"],p
         assert p["sha"] == p["download"]+".sha256",p
+    def check_visible_panel(active):
+        for family in FAMILIES:
+            assert page.locator(f"#{family}-panel").is_visible() == (family == active), family
+        download = page.locator(f"#{active}-panel .download").bounding_box()
+        assert download["y"] + download["height"] <= page.viewport_size["height"], download
+        assert page.locator("#why-slim").get_attribute("open") is None
+
+    check_visible_panel("sqlite")
+    if not mobile:
+        page.locator("#dataset-sqlite").focus()
+        page.keyboard.press("ArrowRight")
+        check_visible_panel("json")
+        page.keyboard.press("ArrowLeft")
+        check_visible_panel("sqlite")
+
     for family in FAMILIES:
-        name = "format" if family=="sqlite" else family+"-format"
-        prefix = "" if family=="sqlite" else family+"-"
+        choice = page.locator(f'label.dataset-choice:has(#dataset-{family}) > span')
+        if mobile:
+            choice.tap()
+        else:
+            choice.click()
+        check_visible_panel(family)
+        prefix = "" if family == "sqlite" else family + "-"
+        select = page.locator(f"#{prefix}formats")
         for fmt in FORMATS:
-            value = "sqlite" if fmt=="raw" and family=="sqlite" else fmt
-            input_control = page.locator(f'input[name="{name}"][value="{value}"]')
-            choice = page.locator(f'label.format:has(input[name="{name}"][value="{value}"])')
-            if mobile:
-                choice.tap()
-            else:
-                choice.click()
-            assert input_control.is_checked(), (family, value, "format selection failed")
-            href=page.locator("#"+prefix+"download").get_attribute("href")
-            sha=page.locator("#"+prefix+"checksum").get_attribute("href")
-            ext=(".sqlite" if family=="sqlite" else ".json") + ("" if fmt=="raw" else "."+fmt)
-            assert href.endswith(ext),(family,fmt,href)
-            assert sha==href+".sha256",(family,fmt,sha,href)
-            assert page.url==base, "radio selection initiated navigation or download"
+            value = "sqlite" if fmt == "raw" and family == "sqlite" else fmt
+            assert select.select_option(value) == [value]
+            assert "0.1 MB" in select.locator("option:checked").inner_text()
+            href = page.locator(f"#{prefix}download").get_attribute("href")
+            sha = page.locator(f"#{prefix}checksum").get_attribute("href")
+            ext = (".sqlite" if family == "sqlite" else ".json") + ("" if fmt == "raw" else "." + fmt)
+            assert href.endswith(ext), (family, fmt, href)
+            assert href.startswith(data[FAMILIES.index(family)]["html_url"].replace("/tag/", "/download/") + "/")
+            assert sha == href + ".sha256", (family, fmt, sha, href)
+            assert page.url == base, "Format selection initiated navigation or download"
+
+        details = page.locator(f"#{family}-panel .release-details")
+        assert not details.locator(f"#{family}-manifest").is_visible()
+        details.locator("summary").click()
+        assert details.locator(f"#{family}-manifest").is_visible()
+        details.locator("summary").click()
+    page.locator('label.dataset-choice:has(#dataset-sqlite) > span').click()
+    assert page.locator("#formats").input_value() == "sqlite"
+    page.locator("#formats").select_option("xz")
     assert fetches == [API_URL],fetches
     page.screenshot(path=str(out / ("mobile.png" if mobile else "desktop.png")),full_page=True)
     context.close()
@@ -134,6 +160,8 @@ def check_403(browser,base):
     settled(page)
     state=take_state(page)
     for p in state["panels"]:
+        assert page.locator(f'#{p["family"]}-panel select').is_disabled()
+        assert page.locator(f'#{p["family"]}-panel .status').text_content() == "Release availability unknown"
         assert "error" in p["dot"],p
         assert all(x["disabled"] for x in p["formatOptions"]),p
         assert p["download"] == RELEASES,p
@@ -154,7 +182,8 @@ def check_missing_sha(browser,base):
     state=take_state(page)
     p=state["panels"][1]
     assert "ready" in p["dot"],p
-    assert p["formatOptions"][0]["disabled"] and p["formatOptions"][1]["checked"],p
+    assert p["formatOptions"][0]["disabled"] and p["formatOptions"][1]["selected"],p
+    assert "3 of 4 formats available" in page.locator("#json-status-summary").text_content()
     assert p["download"].endswith(".json.zst"),p
     assert p["sha"]==p["download"]+".sha256",p
     context.close()
@@ -167,9 +196,13 @@ def check_no_js(browser,base,out):
     page.goto(base)
     assert page.locator("noscript").is_visible()
     assert page.locator("noscript").bounding_box()["y"] < page.locator("#formats").bounding_box()["y"]
-    for name in ("format","json-format","atomic-format"):
-        assert page.locator('input[name="'+name+'"]').count()==4
-        assert page.locator('input[name="'+name+'"]:disabled').count()==4
+    for family in FAMILIES:
+        page.locator(f'label.dataset-choice:has(#dataset-{family}) > span').click()
+        panel = page.locator(f"#{family}-panel")
+        assert panel.is_visible()
+        assert panel.locator("select").is_disabled()
+        assert panel.locator("option:disabled").count() == 4
+        assert panel.get_by_role("link", name="Open Releases").get_attribute("href") == RELEASES
     page.screenshot(path=str(out/"no-javascript.png"),full_page=True)
     context.close()
     return {"scenario":"no JavaScript fallback","status":"PASS"}

@@ -169,14 +169,12 @@ class AtomicSlimTests(unittest.TestCase):
         script = (ROOT / 'docs/release-downloads.js').read_text(encoding='utf-8')
         self.assertIn("prefix: 'atomic-slim-'", script)
         self.assertIn('^AtomicCards-slim-', script)
-        for fmt in ("xz", "zst", "zip", "raw"):
-            self.assertIn('name="atomic-format" value="' + fmt + '"', site)
-            self.assertIn('id="atomic-size-' + fmt + '"', site)
+        self.assertIn('id="atomic-formats" name="atomic-format" disabled', site)
         self.assertIn('id="atomic-download" class="download"', site)
         self.assertIn('id="atomic-checksum" hidden', site)
         self.assertIn('id="atomic-status-dot"', site)
         self.assertIn("checksum.href = pair ? pair.sha.browser_download_url : releases", script)
-        self.assertIn("input.addEventListener('change', refresh)", script)
+        self.assertIn("select.addEventListener('change', refresh)", script)
 
     @unittest.skipUnless(HAS_IJSON, 'ijson required for full Atomic regression')
     def test_builder_rejects_unreviewed_root_information(self):

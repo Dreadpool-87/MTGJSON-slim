@@ -15,8 +15,8 @@ test('every dataset has one independent selector, download CTA and checksum CTA'
     const group = ui[family+'Inputs'];
     assert.deepEqual(group.map(input=>input.value), expectedFormats);
     assert.equal(group.filter(input=>!input.disabled).length, 4);
-    assert.equal(group.filter(input=>input.checked).length, 1);
-    assert.equal(group[0].checked, true);
+    assert.equal(group.filter(input=>input.selected).length, 1);
+    assert.equal(group[0].selected, true);
     assert.equal(ui.ids[family+'-status-dot'].classList.contains('ready'), true);
     assert.equal(ui.ids[family+'-status-dot'].classList.contains('error'), false);
     assert.equal(ui.ids[family+'-checksum'].hidden, false);
@@ -34,8 +34,9 @@ for (const family of families) test(family + ' selecting all four formats update
   const cta = ui.ids[family+'-download'], sha = ui.ids[family+'-checksum'];
   const initialRequests = ui.requests.length;
   for(const input of group) {
-    group.forEach(element => {element.checked = element === input;});
-    input.change();
+    const select = ui[family+'Select'];
+    select.value = input.value;
+    select.change();
     const ext = input.value === 'raw' ? '.json' : '.json.' + input.value;
     assert.ok(cta.href.endsWith(ext), cta.href);
     assert.equal(sha.href, cta.href + '.sha256');
@@ -51,7 +52,7 @@ for (const family of families) test(family + ' disabled XZ checksum switches to 
   familyRow.assets=familyRow.assets.filter(asset => !asset.name.endsWith('.json.xz.sha256'));
   const ui=await render([{data:rows}]);
   assert.equal(ui[family+'Inputs'][0].disabled,true);
-  assert.equal(ui[family+'Inputs'][1].checked,true);
+  assert.equal(ui[family+'Inputs'][1].selected,true);
   assert.ok(ui.ids[family+'-download'].href.endsWith('.json.zst'));
   assert.equal(ui.ids[family+'-checksum'].href,ui.ids[family+'-download'].href+'.sha256');
   assert.equal(ui.ids[family+'-status-dot'].classList.contains('ready'),true);
