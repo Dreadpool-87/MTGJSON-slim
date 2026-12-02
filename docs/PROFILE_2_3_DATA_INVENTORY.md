@@ -1,5 +1,8 @@
 # Profile 2.3 — precise retained and omitted SQLite fields
 
+> Historical profile. The scheduled default is now [profile 2.4](PROFILE_2_4_DATA_INVENTORY.md); the acceptance evidence below describes profile 2.3 at its original baseline.
+
+
 This document is generated from the actual committed profile [`profiles/v2_3.json`](../profiles/v2_3.json). It describes the intended selection and existing source schema pin; its exact selected fields and source-backed output were verified in an independent GitHub-hosted full-data comparison (see results below).
 
 - Source schema is pinned to official MTGJSON `5.3.0+20261113`, unchanged from profile 2.2. An upstream change fails closed until explicitly reviewed.

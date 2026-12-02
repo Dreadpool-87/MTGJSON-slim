@@ -8,7 +8,7 @@ This guide covers **downloading and consuming** a published dataset, then **buil
 
 | Dataset | Main use | Source shape |
 | --- | --- | --- |
-| AllPrintings SQLite | Indexed lookup, collection reconciliation, printing/token identities | Eight retained SQL tables and 20 explicit indexes (profile 2.3) |
+| AllPrintings SQLite | Indexed lookup, collection reconciliation, printing/token identities | Eight retained SQL tables and 20 explicit indexes (profile 2.4) |
 | AllPrintings JSON | Set-based printing and token records | `meta` + sets under `data`, with card/token arrays |
 | AtomicCards JSON | Card-name/Oracle-based lookup | `meta` + name-keyed arrays under `data` |
 
@@ -22,7 +22,7 @@ sha256sum -c YOUR-DOWNLOADED-FILENAME.sha256
 
 Keep the data file and its matching sidecar in the same directory when using this command. On Windows, compare the result of `Get-FileHash -Algorithm SHA256 <filename>` with the sidecar. XZ and Zstd files are compressed **single files**; ZIP is a standard archive containing exactly one database/JSON file. For automatic readers, Zstandard supports streaming decompression. The raw `.sqlite` or `.json` files need no extraction.
 
-**Source limitations matter:** SQLite and AllPrintings JSON deliberately remove some translation/product/narrative data. AtomicCards retains nested foreign-language entries, but does not include a full printing or token database. For full printing-level foreign-name searches or product data, consult the official [MTGJSON](https://mtgjson.com/) source and [SQLite field inventory](PROFILE_2_3_DATA_INVENTORY.md).
+**Source limitations matter:** SQLite and AllPrintings JSON deliberately remove some translation/product/narrative data. AtomicCards retains nested foreign-language entries, but does not include a full printing or token database. For full printing-level foreign-name searches or product data, consult the official [MTGJSON](https://mtgjson.com/) source and [SQLite field inventory](PROFILE_2_4_DATA_INVENTORY.md).
 
 ## 2. Prerequisites for local builds
 
@@ -40,14 +40,14 @@ Both source files are downloaded into temporary staging and checksum-verified be
 
 Use a clean checkout of the specific tool commit recorded in the output manifest. Ensure enough free space for the compressed source, extracted/temporary files and generated database. Generated files are never silently overwritten.
 
-## 3. Build AllPrintings SQLite (profile 2.3)
+## 3. Build AllPrintings SQLite (profile 2.4)
 
 ```bash
 python slim.py download --directory downloads --report evidence/download.json
 python slim.py build \
   --archive downloads/AllPrintings.sqlite.xz \
   --sha256 "$(cat downloads/AllPrintings.sqlite.xz.sha256)" \
-  --profile profiles/v2_3.json --output-dir output \
+  --profile profiles/v2_4.json --output-dir output \
   --tool-commit "$(git rev-parse HEAD)" --report evidence/build.json
 ```
 
@@ -64,8 +64,8 @@ To validate a completed slim database against the official extracted source, rep
 
 ```bash
 python slim.py validate \
-  --database output/AllPrintings-slim-VERSION-profile-2.3.sqlite \
-  --source downloads/AllPrintings.sqlite --profile profiles/v2_3.json \
+  --database output/AllPrintings-slim-VERSION-profile-2.4.sqlite \
+  --source downloads/AllPrintings.sqlite --profile profiles/v2_4.json \
   --report evidence/validation.json
 ```
 
@@ -73,7 +73,7 @@ Without `--source`, validation checks SQLite integrity, schema, identity keys an
 
 For checksum-only upstream change detection, `download --previous-sha256 <prior-official-digest>` can return `UNCHANGED` without re-downloading. Repeating a build with identical input/profile/tool settings rechecks the existing output before returning `UNCHANGED`. Different inputs require a new output directory.
 
-`slim.py build` and `validate` default to profile 2.3; older profile 2.2 can be supplied explicitly to reproduce historical results. For an exact table/field list, see the [profile 2.3 inventory](PROFILE_2_3_DATA_INVENTORY.md).
+`slim.py build` and `validate` default to profile 2.4; older profile 2.2 can be supplied explicitly to reproduce historical results. For an exact table/field list, see the [profile 2.4 inventory](PROFILE_2_4_DATA_INVENTORY.md).
 
 ## 4. Build AllPrintings JSON
 
