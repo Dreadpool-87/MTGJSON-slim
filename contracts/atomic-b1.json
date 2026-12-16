@@ -42,6 +42,7 @@
     "$.data.{name}[].foreignData[].sourceProducts.nonfoil[]": "string",
     "$.data.{name}[].foreignData[].text": "string",
     "$.data.{name}[].foreignData[].type": "string",
+    "$.data.{name}[].gameChangerCategory": "string",
     "$.data.{name}[].hand": "string",
     "$.data.{name}[].hasAlternativeDeckLimit": "boolean",
     "$.data.{name}[].identifiers": "object",
