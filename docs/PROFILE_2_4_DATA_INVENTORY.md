@@ -28,6 +28,6 @@ must still match. Added or removed fields, changed declared types, constraints,
 duplicate field names, changed indexes and unknown schema objects remain blocking.
 This is not automatic approval of future schema changes.
 
-Scheduled SQLite and JSON comparison builds use profile 2.4. The weekly schedules,
+Profile 2.4 is historical. Scheduled SQLite and JSON comparison builds now use [profile 2.5](PROFILE_2_5_DATA_INVENTORY.md). The weekly schedules,
 checksum checks, release decisions, `SKIP_UNCHANGED`, and publication guards are
 unchanged. AtomicCards uses its existing independent `atomic-b1` contract.

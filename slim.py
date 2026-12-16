@@ -159,7 +159,7 @@ def inventory(path):
         return result
 
 
-DEFAULT_PROFILE_PATH = Path(__file__).resolve().parent / 'profiles' / 'v2_4.json'
+DEFAULT_PROFILE_PATH = Path(__file__).resolve().parent / 'profiles' / 'v2_5.json'
 
 
 def check_profile(p):
@@ -172,7 +172,7 @@ def check_profile(p):
         raise ValueError('invalid profile tables or keys')
     # Active main profile is locked to its own reviewed output selection.
     # Each reviewed profile has an independent lock; historical profiles remain reproducible.
-    if p['version'] in ('2.3', '2.4'):
+    if p['version'] in ('2.3', '2.4', '2.5'):
         version = p['version']
         if 'historical_contract' in p or 'intentional_omissions' in p:
             raise ValueError(f'main profile {version} cannot depend on historical contracts or exceptions')
