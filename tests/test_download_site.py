@@ -88,6 +88,11 @@ class DownloadSiteTests(unittest.TestCase):
         result = subprocess.run(['node', '--test', str(ROOT / 'tests/test_release_api.js')], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_slim_download_headings(self):
+        for heading in ('SQLite Slim downloads', 'AllPrintings JSON Slim downloads',
+                        'AtomicCards Slim — Card Lookup'):
+            self.assertIn(f'>{heading}</h2>', self.html)
+
     def test_comparisons_list_the_kept_game_changer_category(self):
         comparisons = {
             'compare-allprintings-sqlite.html': 'cards.gameChangerCategory',
@@ -98,6 +103,10 @@ class DownloadSiteTests(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertIn(f'href="{page}"', self.html)
                 document = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+                intro = document.split('<h2>', 1)[0]
+                date = re.search(r'<time datetime="([0-9-]+)">', intro)
+                self.assertIsNotNone(date)
+                self.assertIn('+' + date[1].replace('-', ''), document)
                 self.assertIn('Commander Game Changer categories', document)
                 cell = f'<code>{field}</code></th><td>✓ Included</td><td class="kept">✓ Kept'
                 self.assertIn(cell, document)
