@@ -16,6 +16,7 @@
 <table aria-label="Official AtomicCards JSON vs. Slim"><thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
   <tr><th scope="row">Cards grouped by name</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Rules text, mana costs and mana values</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Commander Game Changer categories</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Format legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Translated card names and text</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Card identifiers and printing set codes</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
@@ -23,8 +24,8 @@
   <tr><th scope="row">Deprecated mana-value aliases</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 </tbody></table>
     <details id="all-fields">
-      <summary>Technical field inventory (114)</summary>
-      <p>Source snapshot 5.3.0+20261202 · Slim profile atomic-b1. {name} groups dynamic card names. [] denotes an array item.</p>
+      <summary>Technical field inventory (115)</summary>
+      <p>Source snapshot 5.3.0+20261222 · Slim profile atomic-b1. {name} groups dynamic card names. [] denotes an array item.</p>
       <div id="field-search" hidden>
         <label for="field-query">Find a field</label>
         <input id="field-query" type="search" placeholder="e.g. identifiers">
@@ -61,6 +62,7 @@
   <tr><th scope="row"><code>$.data.{name}[].foreignData[].sourceProducts.nonfoil[]</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>$.data.{name}[].foreignData[].text</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>$.data.{name}[].foreignData[].type</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>$.data.{name}[].gameChangerCategory</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>$.data.{name}[].hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>$.data.{name}[].hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>$.data.{name}[].identifiers</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
@@ -157,8 +159,8 @@
       <summary>Source and verification</summary>
       <p>The <a href="https://mtgjson.com/api/v5/AtomicCards.json.xz">official archive</a> matched its
       <a href="https://mtgjson.com/api/v5/AtomicCards.json.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
-      <p style="overflow-wrap:anywhere"><code>aa3bbd8fb390deb556988f56d4026c36ded168ad83f432c4b9c20add6e3bfcaa</code></p>
-      <p>The independent audit compared a local Slim build with the official source across all 35,613 name groups and 36,564 records, including nested values, and verified the deprecated aliases match the current mana values.</p>
+      <p style="overflow-wrap:anywhere"><code>5e622afb97aad6d52e19f73c24e8da052a63b947eb6653307a8899d3c18d6850</code></p>
+      <p>The independent audit compared a local Slim build with the official source across all 35,616 name groups and 36,567 records, including nested values, and verified the deprecated aliases match the current mana values. The local Slim file matched the SHA-256 digest GitHub reports for the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/atomic-slim-2026-12-22-f2f949b552af4be1">published AtomicCards JSON</a>.</p>
       <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/contracts/atomic-b1.json">Profile documentation</a></p>
     </details>
   </main>

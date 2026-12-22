@@ -18,6 +18,7 @@
       <tbody>
         <tr><th scope="row">Card and token printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
         <tr><th scope="row">Rules text, mana, legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+        <tr><th scope="row">Commander Game Changer categories</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
         <tr><th scope="row">Card and printing identifiers</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
         <tr><th scope="row">Original non-English printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
         <tr><th scope="row">Booster contents and booster types</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
@@ -30,7 +31,7 @@
     </table>
     <details id="all-fields">
       <summary>Technical field inventory (443)</summary>
-      <p>Source snapshot <strong>5.3.0+20261202</strong> · Slim profile <code>json-deckbuilding-1.0</code></p>
+      <p>Source snapshot <strong>5.3.0+20261222</strong> · Slim profile <code>json-deckbuilding-1.0</code></p>
       <p>The inventory includes 16 directly removed fields and their nested fields. Fields were observed anywhere in this snapshot. Optional fields may appear in only some records. <code>{setCode}</code>, <code>{uuid}</code>, <code>{boosterType}</code> and <code>{sheet}</code> group data-dependent object keys. <code>[]</code> denotes an array item.</p>
       <div id="field-search" hidden>
         <label for="field-query">Find a field</label>
@@ -191,7 +192,6 @@
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.miniaturemarketId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.scgId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.tcgplayerProductId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
-<tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].identifiers.tntId</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].isFoilOnly</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].language</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.sealedProduct[].name</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
@@ -264,6 +264,7 @@
 <tr><th scope="row"><code>$.data.{setCode}.cards[].foreignData[].uuid</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.cards[].frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.cards[].frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+<tr><th scope="row"><code>$.data.{setCode}.cards[].gameChangerCategory</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.cards[].hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.cards[].hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
 <tr><th scope="row"><code>$.data.{setCode}.cards[].hasContentWarning</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
@@ -490,8 +491,8 @@
       <summary>Source and verification</summary>
       <p>The <a href="https://mtgjson.com/api/v5/AllPrintings.json.xz">official archive</a> matched its
       <a href="https://mtgjson.com/api/v5/AllPrintings.json.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
-      <p style="overflow-wrap:anywhere"><code>237f72fc3b6f0567aaf08a9102281817c11ead8a2fbcdac53b865a2cfc1e19ca</code></p>
-      <p>Inventory scanned the complete source and the Slim JSON generated from it, including nested fields and optional fields. An independent field audit checked retained values and allowed removals. The local Slim file matched the SHA-256 digest GitHub reports for the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/json-slim-2026-12-02-46f32e61adbf8d74">published Slim JSON</a>.</p>
+      <p style="overflow-wrap:anywhere"><code>77a396471e14c5f94bcfe034d3c3f96014f919cec9de20c8ffbf1e65c07b435b</code></p>
+      <p>Inventory scanned the complete source and the Slim JSON generated from it, including nested fields and optional fields. An independent field audit checked retained values and allowed removals. The local Slim file matched the SHA-256 digest GitHub reports for the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/json-slim-2026-12-22-09435db8e86b97c8">published Slim JSON</a>.</p>
       <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/docs/JSON_DIRECT_SOURCE_PREVIEW.md">AllPrintings JSON source policy</a></p>
     </details>
   </main>
