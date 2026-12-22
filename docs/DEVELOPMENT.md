@@ -130,3 +130,40 @@ The project intentionally does **not** generate `.sql` or `.psql` exports: neith
 ## Attribution
 
 This is an independent unofficial derivative of [MTGJSON](https://mtgjson.com/), not endorsed by MTGJSON or Wizards of the Coast. See [third-party notices](../THIRD_PARTY_NOTICES.md), [code license](../LICENSE) and [upstream notice](../MTGJSON_LICENSE.txt).
+
+### Refreshing website comparisons
+
+The comparison pages describe the source snapshot of a specific published Slim
+Release. `Prepare verified website comparison updates` runs after successful
+main-branch SQLite, JSON or AtomicCards release workflows. It can also be run
+manually on main. Unchanged release tags are skipped.
+
+The separate read-only audit selects a complete published package, checks the
+manifest, the official checksum and source archive, and the published XZ and raw
+digests. It verifies retained data with the existing independent auditors
+(or SQLite profile validation), then regenerates the searchable inventory and
+source date. It refuses to generate an update if the official archive has moved
+on to a different snapshot, data validation fails, or the release changes during
+the audit.
+
+A successful change is retained as a workflow artifact with a field-difference
+report. A separate job proposes a draft PR for that release. Review the short
+“What’s included” table against additions, removals and changed retention status
+before merging. Comparison pages stay on their last reviewed snapshot until the
+draft is merged. No dataset publication or release mutation is performed by this
+workflow. Generated PRs use the repository's `GITHUB_TOKEN`; GitHub repository
+policy must allow Actions to open PRs. If PR creation is blocked, the verified
+artifact remains available and the workflow reports the failure. No repository
+settings are changed automatically.
+
+For a read-only recheck of all three snapshots, from a disposable checkout with
+the required dependencies and authenticated GitHub CLI:
+
+```bash
+python -m scripts.refresh_comparison sqlite --force --report sqlite-report.json
+python -m scripts.refresh_comparison json --force --report json-report.json
+python -m scripts.refresh_comparison atomic --force --report atomic-report.json
+```
+
+These commands update only the comparison HTML in that checkout. Do not merge a
+proposal for an older Release after a newer comparison has been accepted.

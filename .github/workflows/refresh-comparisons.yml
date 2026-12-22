@@ -1,0 +1,190 @@
+name: Prepare verified website comparison updates
+on:
+  workflow_run:
+    workflows:
+      - Verify MTGJSON slim
+      - Verified slim JSON weekly releases
+      - Verified AtomicCards B1 weekly releases
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/refresh_comparison.py'
+      - 'tests/test_refresh_comparison.py'
+      - '.github/workflows/refresh-comparisons.yml'
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-json.txt
+      - run: python -m unittest discover -s tests -p test_refresh_comparison.py -v
+
+  prepare:
+    # Never act on a pull-request run, another repository, another branch, or a failed build.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - family: sqlite
+            workflow: Verify MTGJSON slim
+            page: compare-allprintings-sqlite.html
+          - family: json
+            workflow: Verified slim JSON weekly releases
+            page: compare-allprintings-json.html
+          - family: atomic
+            workflow: Verified AtomicCards B1 weekly releases
+            page: compare-atomiccards.html
+    concurrency:
+      group: comparison-${{ matrix.family }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-json.txt
+      - name: Audit the exact published source snapshot and prepare the comparison
+        id: generate
+        if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == matrix.workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAMILY: ${{ matrix.family }}
+          PAGE: ${{ matrix.page }}
+        run: |
+          set -euo pipefail
+          mkdir -p comparison-update
+          python -m scripts.refresh_comparison "$FAMILY" --report comparison-update/report.json
+          if git diff --quiet -- "docs/$PAGE"; then
+            echo "Comparison already current."
+            exit 0
+          fi
+          test -s comparison-update/report.json
+          test "$(git diff --name-only)" = "docs/$PAGE"
+          cp "docs/$PAGE" comparison-update/
+          git rev-parse HEAD > comparison-update/base.txt
+      - name: Keep the verified proposal and field differences for review
+        if: steps.generate.outcome == 'success' && hashFiles('comparison-update/report.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comparison-${{ github.run_attempt }}-${{ matrix.family }}
+          path: comparison-update/
+          retention-days: 14
+
+  propose:
+    # Only the trusted main workflow can produce proposals. The read-only audit
+    # runs in a separate job before a write-capable token is made available.
+    if: >-
+      always() && needs.prepare.result != 'cancelled' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check whether this run has a verified proposal
+        id: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            --jq "[.artifacts[] | select(.name | startswith(\"comparison-$GITHUB_RUN_ATTEMPT-\"))] | length")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - if: steps.artifacts.outputs.count != '0'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: comparison-${{ github.run_attempt }}-*
+          path: comparison-proposals
+      - name: Open a draft update without changing main or any release
+        if: steps.artifacts.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          shopt -s nullglob
+          for folder in comparison-proposals/comparison-"$GITHUB_RUN_ATTEMPT"-*; do
+            case "${folder##*-}" in
+              sqlite) page=compare-allprintings-sqlite.html; prefix=slim ;;
+              json) page=compare-allprintings-json.html; prefix=json-slim ;;
+              atomic) page=compare-atomiccards.html; prefix=atomic-slim ;;
+              *) exit 1 ;;
+            esac
+            tag=$(jq -er '.tag' "$folder/report.json")
+            [[ "$tag" =~ ^${prefix}-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-f0-9]{16}$ ]]
+            base=$(cat "$folder/base.txt")
+            [[ "$base" =~ ^[a-f0-9]{40}$ ]]
+            git fetch --no-tags origin main
+            # A concurrent main update must not be overwritten. A manual rerun
+            # can reprepare the proposal against the new baseline.
+            if [ "$(git rev-parse origin/main)" != "$base" ]; then
+              echo "::error::main changed during comparison preparation. Run again from main."
+              exit 1
+            fi
+            branch="automation/comparison/$tag"
+            existing=$(gh pr list --state open --head "$branch" --base main --json number --jq '.[0].number // empty')
+            if [ -n "$existing" ]; then
+              echo "Draft or open PR #$existing already exists for $tag."
+              continue
+            fi
+            git switch --detach "$base"
+            cp "$folder/$page" "docs/$page"
+            if git diff --quiet -- "docs/$page"; then continue; fi
+            git add -- "docs/$page"
+            test "$(git diff --cached --name-only)" = "docs/$page"
+            git commit -m "Refresh comparison for $tag"
+            if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+              git fetch origin "refs/heads/$branch"
+              # Support retrying PR creation after a permission failure without
+              # overwriting an existing branch.
+              test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
+            else
+              git push origin "HEAD:refs/heads/$branch"
+            fi
+            {
+              echo "Verified source and published Slim file for $tag."
+              echo "Review the curated summary against the field changes before merging."
+              echo 'The comparison is a snapshot of this Release. No Release assets were modified.'
+              echo
+              echo 'Field inventory differences:'
+              echo '~~~json'
+              cat "$folder/report.json"
+              echo '~~~'
+            } > "$RUNNER_TEMP/comparison-pr.md"
+            gh pr create --draft --base main --head "$branch" \
+              --title "Refresh comparison for $tag" --body-file "$RUNNER_TEMP/comparison-pr.md"
+          done
