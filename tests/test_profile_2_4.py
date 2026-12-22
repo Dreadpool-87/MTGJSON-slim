@@ -20,7 +20,7 @@ class Profile24Tests(unittest.TestCase):
     def test_exact_selection_extension_and_locked_contract(self):
         slim.check_profile(PROFILE)
         self.assertEqual(PROFILE['version'], '2.4')
-        self.assertEqual(slim.DEFAULT_PROFILE_PATH, ROOT / 'profiles/v2_4.json')
+        self.assertEqual(slim.DEFAULT_PROFILE_PATH, ROOT / 'profiles/v2_5.json')
         for table, columns in OLD['tables'].items():
             self.assertEqual(PROFILE['tables'][table], columns + ADDED.get(table, []))
         self.assertEqual(sum(map(len, PROFILE['tables'].values())), 227)
