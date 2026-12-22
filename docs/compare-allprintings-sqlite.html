@@ -12,10 +12,12 @@
     <a href="./">Back to downloads</a>
     <h1>Official AllPrintings SQLite vs. Slim</h1>
     <p>Slim keeps the card and token printings used for deck building and lookup. It reduces file size by removing selected packaging, shopping, translation and flavor data.</p>
+    <p>Source data from <time datetime="2026-12-22">22 December 2026</time></p>
     <h2>What’s included</h2>
 <table aria-label="Official AllPrintings SQLite vs. Slim"><thead><tr><th scope="col">Data</th><th scope="col">Official</th><th scope="col">Slim</th></tr></thead><tbody>
   <tr><th scope="row">Card and token printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Rules text, mana, legalities and rulings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row">Commander Game Changer categories</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Card and printing identifiers</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Original non-English printings</th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row">Booster contents and booster types</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
@@ -26,8 +28,8 @@
   <tr><th scope="row">Product associations for cards and tokens</th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
 </tbody></table>
     <details id="all-fields">
-      <summary>Technical column inventory (313)</summary>
-      <p>Source snapshot 5.3.0+20261202 · Slim profile 2.4. The Slim database keeps 227 columns across 8 of 20 tables and contains 20 explicit indexes. Columns of omitted tables are marked removed.</p>
+      <summary>Technical column inventory (314)</summary>
+      <p>Source snapshot 5.3.0+20261222 · Slim profile 2.5. The Slim database keeps 228 columns across 8 of 20 tables and contains 20 explicit indexes. Columns of omitted tables are marked removed.</p>
       <div id="field-search" hidden>
         <label for="field-query">Find a field</label>
         <input id="field-query" type="search" placeholder="e.g. identifiers">
@@ -152,6 +154,7 @@
   <tr><th scope="row"><code>cards.flavorText</code></th><td>✓ Included</td><td class="removed">✗ Removed</td></tr>
   <tr><th scope="row"><code>cards.frameEffects</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>cards.frameVersion</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
+  <tr><th scope="row"><code>cards.gameChangerCategory</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>cards.hand</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>cards.hasAlternativeDeckLimit</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
   <tr><th scope="row"><code>cards.hasContentWarning</code></th><td>✓ Included</td><td class="kept">✓ Kept</td></tr>
@@ -431,9 +434,9 @@
       <summary>Source and verification</summary>
       <p>The <a href="https://mtgjson.com/api/v5/AllPrintings.sqlite.xz">official archive</a> matched its
       <a href="https://mtgjson.com/api/v5/AllPrintings.sqlite.xz.sha256">published SHA-256</a> at the time of this comparison.</p>
-      <p style="overflow-wrap:anywhere"><code>7ada186da10a96492fe7653c68b19196b8f8d3c181671971aaefdd5472ec00e0</code></p>
-      <p>The profile validation checked database integrity, source and output schemas, row counts, and logical hashes of retained values against the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/slim-2026-12-02-cb27ac5241cf5059">published Slim database</a>.</p>
-      <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/docs/PROFILE_2_4_DATA_INVENTORY.md">Profile documentation</a></p>
+      <p style="overflow-wrap:anywhere"><code>da5c3f4eadf314dc360b7793cac6f6c7f28b992de7799e8d2199c5bbf8114f26</code></p>
+      <p>The profile validation checked database integrity, source and output schemas, row counts, and logical hashes of retained values against the <a href="https://github.com/Dreadpool-87/MTGJSON-slim/releases/tag/slim-2026-12-22-6d83138fd68b0878">published Slim database</a>.</p>
+      <p><a href="https://github.com/Dreadpool-87/MTGJSON-slim/blob/main/docs/PROFILE_2_5_DATA_INVENTORY.md">Profile documentation</a></p>
     </details>
   </main>
 </body>

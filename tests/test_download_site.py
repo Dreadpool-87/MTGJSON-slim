@@ -1,8 +1,10 @@
 """Static download-site checks without a browser or external dependencies."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import subprocess
 import unittest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs' / 'index.html'
@@ -85,6 +87,37 @@ class DownloadSiteTests(unittest.TestCase):
         self.assertIn('if (!response.ok)', self.script)
         result = subprocess.run(['node', '--test', str(ROOT / 'tests/test_release_api.js')], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_slim_download_headings(self):
+        for heading in ('SQLite Slim downloads', 'AllPrintings JSON Slim downloads',
+                        'AtomicCards Slim — Card Lookup'):
+            self.assertIn(f'>{heading}</h2>', self.html)
+
+    def test_comparisons_list_the_kept_game_changer_category(self):
+        comparisons = {
+            'compare-allprintings-sqlite.html': 'cards.gameChangerCategory',
+            'compare-allprintings-json.html': '$.data.{setCode}.cards[].gameChangerCategory',
+            'compare-atomiccards.html': '$.data.{name}[].gameChangerCategory',
+        }
+        for page, field in comparisons.items():
+            with self.subTest(page=page):
+                self.assertIn(f'href="{page}"', self.html)
+                document = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+                intro = document.split('<h2>', 1)[0]
+                date = re.search(r'<time datetime="([0-9-]+)">', intro)
+                self.assertIsNotNone(date)
+                self.assertIn('+' + date[1].replace('-', ''), document)
+                self.assertIn('Commander Game Changer categories', document)
+                cell = f'<code>{field}</code></th><td>✓ Included</td><td class="kept">✓ Kept'
+                self.assertIn(cell, document)
+                self.assertEqual(document.count(f'<code>{field}</code>'), 1)
+
+    def test_sqlite_inventory_links_match(self):
+        comparison = (ROOT / 'docs' / 'compare-allprintings-sqlite.html').read_text(encoding='utf-8')
+        paths = re.findall(r'(docs/PROFILE_[0-9]+_[0-9]+_DATA_INVENTORY\.md)">SQLite inventory', self.html)
+        self.assertEqual(len(paths), 1)
+        self.assertTrue((ROOT / paths[0]).is_file())
+        self.assertIn(f'{paths[0]}">Profile documentation', comparison)
 
     def test_mobile_accessibility_and_attribution(self):
         self.assertIn('name="viewport"', self.html)

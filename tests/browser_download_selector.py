@@ -91,6 +91,10 @@ def check_site(browser, base, out, mobile=False):
     settled(page)
     assert fetches == [API_URL], fetches
     assert not errors,errors
+    if mobile:
+        page.set_viewport_size({"width":320,"height":844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.set_viewport_size({"width":width,"height":844})
     state=take_state(page)
     assert state["scrollWidth"] <= state["width"]+1, state
     for p in state["panels"]:
